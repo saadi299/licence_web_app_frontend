@@ -1,0 +1,6 @@
+1) To install :
+	npm install
+
+2) To run :
+	npm run dev
+
