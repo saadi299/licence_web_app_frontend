@@ -1,0 +1,40 @@
+
+
+@font-face {
+    font-family: 'manrope-regular';
+    src: url('../../public/fonts/Manrope-Regular.ttf') format('ttf'),
+  }
+  @font-face {
+    font-family: 'manrope-medium';
+    src: url('../../public/fonts/Manrope-Medium.ttf') format('ttf'),
+  }
+
+.navbar_container{
+    height: 84px;
+    background: #ffff;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+}
+.navbar_content{
+    width: 90%;
+    height: 100%;
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    gap: 15px;
+}
+.navbar_content .user_image{
+    border-bottom: 50%;
+    
+    overflow: hidden;
+    height: 50px;
+    width: 50px;
+
+}
+.navbar_content p{
+    color: #191D23;
+    font-size: 18px;
+    font-family: 'manrope-medium';
+
+}
