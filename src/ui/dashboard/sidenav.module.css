@@ -10,19 +10,32 @@
 
 
 .navbar_container{
-    width: 300px;
+    
+    /* width: 100%; */
     background: #004F6E;
     height: 100vh;
     padding: 42px 24px 0px 24px;
-    transition: width .3s ease;
+    /* transition: width 1s linear; */
+    transition: all 0.5s ease;
     font-family: 'manrope-medium';
 }
 .collapsed {
-    width: 120px;
+    /* width: 120px; */
+    /* width: 30%; */
+    transition: all 0.5s ease;
   }
   
   .hidden {
     display: none;
+    transition: all 0.5s ease;
+  }
+  .hamburger_small{
+    display: none;
+    transition: all 0.5s ease;
+  }
+  .shown{
+display: block;
+transition: all 0.5s ease;
   }
 
 .navbar_container ul{
@@ -34,6 +47,7 @@
     margin-bottom: 24px;
     border-radius: 4px;
     font-family: 'manrope-medium';
+    transition: all 0.5s ease;
    
    
 }
@@ -44,7 +58,7 @@
     transition: background .5s ease;
 
 }
-.navbar_container ul div:hover{
+.navbar_container ul:hover{
     background:#E7EAEE40;
 
 }
@@ -54,6 +68,7 @@
     font-weight: 400;
     color: #ffff;
     font-family: 'manrope-medium';
+    transition: all 0.5s ease;
 }
 
 /* .list_link:first-child {
@@ -70,10 +85,10 @@
     transition: height 1s ease;
     font-family: 'manrope-medium';
 }
-.list_link li:hover{
+/* .list_link li:hover{
     background: #E7EAEE40;
 
-}
+} */
 .list_link {
     position: relative;
  
@@ -84,7 +99,7 @@
     content: '';
     position: absolute;
     top: 40px;
-    left: 10px;
+    left: 27px;
     width: 1px; 
     height: 70%;
     background-color: #D0D5DD5E; 
@@ -95,9 +110,8 @@
   
   
   
-  
   .list_link li {
-    padding-left: 10px;
+    padding-left: 16px;
   }
   .main_menu{
     display: flex;
@@ -122,6 +136,7 @@
     width: 250px;
     height: 200px;
     background: #fff;
+    top: 0;
     right: -250px;
     color: #000;
     z-index: 999;

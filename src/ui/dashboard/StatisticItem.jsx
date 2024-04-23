@@ -1,0 +1,32 @@
+import React from "react";
+import styles from "./dashboard-statistics.module.css";
+import Image from "next/image";
+import Link from "next/link";
+
+const StatisticItem = ({ iconSrc, label, value, href }) => {
+    return (
+        <div className={styles["total_count"]}>
+            <div className={styles["logo_div"]}>
+                <Image
+                    src={iconSrc}
+                    width={32}
+                    height={32}
+                    style={{
+                        objectFit: "contain",
+                    }}
+                />
+            </div>
+            <div className={styles["total_count_text"]}>
+                <p>{label}</p>
+                <h3>{value}</h3>
+            </div>
+            <div className={styles["navigate_btn"]}>
+                <Link href={href}>
+                    <Image src="/Arrow2.png" width={12} height={12} />
+                </Link>
+            </div>
+        </div>
+    );
+};
+
+export default StatisticItem;

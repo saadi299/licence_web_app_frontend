@@ -1,0 +1,79 @@
+"use client";
+import React, { useState } from "react";
+import styles from "./sidenavMobile.module.css";
+import Link from "next/link";
+import Image from "next/image";
+
+export default function sidenavMobile() {
+    const [showList, setShowList] = useState(false);
+
+    const toggleList = () => {
+        setShowList(!showList);
+    };
+
+    return (
+        <div className={styles["navbar_container"]}>
+            <div className={styles["hamburger_title"]}>
+                <Image src="/images/logo.png" width={50} height={40} />
+            </div>
+            <ul>
+                <div>
+                    <Link href="/dashboard" className={styles["main_menu"]}>
+                        <Image
+                            src="/images/Dashboard.png"
+                            width={30}
+                            height={30}
+                            alt=""
+                        />
+                        <p>Dashboard</p>
+                    </Link>
+                </div>
+            </ul>
+            <ul>
+                <div>
+                    <Link href="/categories" className={styles["main_menu"]}>
+                        <Image
+                            src="/images/Categories.png"
+                            width={30}
+                            height={30}
+                            alt=""
+                        />
+                        <p>Categories</p>
+                    </Link>
+                </div>
+            </ul>
+            <ul className={styles["list_link"]}>
+                <div onClick={toggleList} className={styles["main_menu"]}>
+                    <Image
+                        src="/images/List.png"
+                        width={30}
+                        height={30}
+                        alt=""
+                    />
+                    <p>List</p>
+                </div>
+                {showList && (
+                    <div>
+                        <li className={styles["all_list_link"]}>All</li>
+                        <li>Unprocessed</li>
+                        <li>Send</li>
+                        <li>Archived</li>
+                    </div>
+                )}
+            </ul>
+            <ul>
+                <div>
+                    <Link href="/settings" className={styles["main_menu"]}>
+                        <Image
+                            src="/images/Settings.png"
+                            width={30}
+                            height={30}
+                            alt=""
+                        />
+                        <p>Settings</p>
+                    </Link>
+                </div>
+            </ul>
+        </div>
+    );
+}

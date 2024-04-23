@@ -1,0 +1,123 @@
+/* .mobile_sidenav{
+    width: 100%;
+    height: 100vh;
+    background: #fff;
+} */
+
+@font-face {
+    font-family: 'manrope-regular';
+    src: url('../../../public/fonts/Manrope-Regular.ttf') format('ttf'),
+  }
+  @font-face {
+    font-family: 'manrope-medium';
+    src: url('../../../public/fonts/Manrope-Medium.ttf') format('ttf'),
+  }
+  
+  
+  .navbar_container{
+      
+      width: 100%;
+      background: #004F6E;
+      height: 100vh;
+      padding: 42px 24px 0px 24px;
+      /* transition: width 1s linear; */
+      transition: all 0.5s ease;
+      font-family: 'manrope-medium';
+  }
+  
+    
+  
+  .navbar_container ul{
+      list-style-type: none;
+      font-size: 16px;
+      font-style: 600;
+      color: #fff;
+      transition: background .5s ease;
+      margin-bottom: 24px;
+      border-radius: 4px;
+      font-family: 'manrope-medium';
+      transition: all 0.5s ease;
+     
+     
+  }
+  .navbar_container ul div{
+     
+      padding: 13px 0px 13px 15px;
+      border-radius: 4px;
+      transition: background .5s ease;
+  
+  }
+  .navbar_container ul:hover{
+      background:#E7EAEE40;
+  
+  }
+  
+  .navbar_container ul li{
+      font-size: 14px;
+      font-weight: 400;
+      color: #ffff;
+      font-family: 'manrope-medium';
+      transition: all 0.5s ease;
+  }
+  
+  /* .list_link:first-child {
+      margin-top: 20px; 
+    } */
+    .all_list_link{
+      margin-top: 15px;
+    }
+  .list_link li{
+      padding: 8px;
+      margin-bottom: 5px;
+      margin-left: 20px;
+      border-radius: 4px;
+      transition: height 1s ease;
+      font-family: 'manrope-medium';
+  }
+  /* .list_link li:hover{
+      background: #E7EAEE40;
+  
+  } */
+  .list_link {
+      position: relative;
+   
+     
+  
+  }
+  .list_link li::before {
+      content: '';
+      position: absolute;
+      top: 40px;
+      left: 27px;
+      width: 1px; 
+      height: 70%;
+      background-color: #D0D5DD5E; 
+      margin-top: 25px;
+   
+    }
+    
+    
+    
+    
+    .list_link li {
+      padding-left: 16px;
+    }
+    .main_menu{
+      display: flex;
+      align-items: center;
+    gap: 8px;
+    }
+    .hamburger_title{
+     display: flex;
+    align-items: center;
+    justify-content: space-between;
+     gap: 8px;
+     padding-bottom: 16px;
+     padding-left: 15px;
+    }
+    .hamburger_title p{
+      color: #B7C2D1 ;
+      font-size: 16px;
+      font-weight: 400;
+    }
+    

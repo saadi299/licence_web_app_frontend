@@ -10,11 +10,14 @@
   }
 
 .navbar_container{
+    width: 100%;
     height: 84px;
     background: #ffff;
     margin-bottom: 20px;
     display: flex;
     justify-content: center;
+   
+   
 }
 .navbar_content{
     width: 90%;
@@ -23,6 +26,7 @@
     justify-content: end;
     align-items: center;
     gap: 15px;
+    position: relative;
 }
 .navbar_content .user_image{
     border-bottom: 50%;
@@ -36,5 +40,26 @@
     color: #191D23;
     font-size: 18px;
     font-family: 'manrope-medium';
+
+}
+.user_profile{
+    width: 250px;
+    height: 300px;
+    background: #fff;
+    border: 1px solid gray;
+    position: absolute;
+    top: 80px;
+    z-index: 9999;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+}
+.user_profile h3{
+    font-size: 20px;
+    color: #191D23;
+    font-family: 'manrope-medium';
+    padding-top: 15px;
 
 }
