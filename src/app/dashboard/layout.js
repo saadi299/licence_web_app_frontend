@@ -43,8 +43,8 @@ export default function DashboardLayout({ children }) {
                     <div className={styles["navbar_toggle"]}>
                         <Image
                             src="/images/Menubar.png"
-                            width={35}
-                            height={35}
+                            width={28}
+                            height={20}
                             onClick={toggleSidebar}
                             className={styles["navbar_toggle_image"]}
                             alt="ham"
@@ -56,14 +56,15 @@ export default function DashboardLayout({ children }) {
                     >
                         <Image
                             src="/images/Menubar.png"
-                            width={35}
-                            height={35}
+                            width={28}
+                            height={20}
                             alt="ham"
                         />
                     </div>
 
                     <Navbar />
                 </div>
+
                 <DashbaordStatistics />
                 {children}
                 <Footer />

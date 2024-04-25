@@ -140,14 +140,14 @@ export default function page() {
                                 />
                             </div>
 
-                            <div>
+                            {/* <div>
                                 <Image
                                     src="/images/Edit.png"
                                     width={20}
                                     height={20}
                                     alt="edit"
                                 />
-                            </div>
+                            </div> */}
 
                             <div
                                 onClick={() =>
@@ -176,7 +176,7 @@ export default function page() {
         viewColumns: true,
         customToolbarSelect: (selectedRows, displayData, setSelectedRows) => {
             return (
-                <div>
+                <div className={styles["gift_selection"]}>
                     <div
                         onClick={() => {
                             const selectedIndexes = Object.keys(
@@ -184,6 +184,15 @@ export default function page() {
                             );
                             handleDelete(selectedIndexes[0]);
                             setSelectedRows([]);
+                            const selectedIds = selectedIndexes.map((index) =>
+                                parseInt(data[index].id)
+                            );
+                            console.log(
+                                "ids=" + "[" + selectedIds.join(",") + "]"
+                            );
+                            window.alert(
+                                "Delete ids=[" + selectedIds.join(",") + "]"
+                            );
                         }}
                     >
                         <Image

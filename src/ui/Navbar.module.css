@@ -32,6 +32,7 @@
     overflow: hidden;
     height: 50px;
     width: 50px;
+    cursor: pointer;
 
 
 }
@@ -44,7 +45,7 @@
 .user_profile{
     width: 250px;
     /* height: 300px; */
-    background: #1F1A36;
+    background: #004F6E;
     position: absolute;
     top: 80px;
     z-index: 9999;
@@ -53,6 +54,7 @@
     align-items: center;
     border-radius: 12px;
     color: #fff;
+    
 
 }
 .user_profile .user_profile_image{

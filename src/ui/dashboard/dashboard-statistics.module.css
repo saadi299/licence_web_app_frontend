@@ -1,12 +1,13 @@
 
 .statistics_container {
     width: 95%;
-    /* height: 200px; */
+    
     background: #fff;
     overflow: hidden;
 margin: auto;
 margin-bottom: 20px;
 padding: 20px 0px;
+border-radius: 8px;
   
    
 }
@@ -15,7 +16,7 @@ padding: 20px 0px;
     font-size: 24px;
     color: #2B3674;
     padding-left: 25px;
-    font-family: var(--font-manrope);
+    font-family: var(--font-dm-sans);
     font-weight: 700;
 }
 .statistics_section{
@@ -29,12 +30,19 @@ padding: 20px 0px;
     justify-content: space-between;
     align-items: center;
     padding: 20px 16px;
+    border-radius: 7px;
+    transition: border .6s linear;
+    border: .5px solid rgba(208, 214, 227, 0) ;
    
+}
+.total_count:hover{
+    
+    border: .5px solid rgba(208, 214, 227, 1) 
 }
 .total_count div:nth-child(1){
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 20px;
 }
 .total_count div .logo_div{
     width: 56px;
@@ -57,24 +65,54 @@ padding: 20px 0px;
 .total_count_text p{
     font-size: 14px;
     color: #A3AED0;
-    font-family: 'dm-medium';
+    font-family: var(--font-dm-sans);
+    font-weight: 500;
     margin: 0;
     padding-bottom: 8px;
 }
 .total_count_text h3{
     font-size: 24px;
-    color: #A3AED0;
-    font-family: 'dm-bold';
-    margin: 0;
     color: #2B3674;
+    font-family: var(--font-dm-sans);
+    font-weight: 700;
+    margin: 0;
+    
 }
-@media (max-width: 1024px){
+@media (max-width: 1366px){
+
+.statistics_container h2{
+    padding-bottom: 12px;
+    font-size: 20px;
+   
+    padding-left: 20px;
+
+  
+}
+
 .statistics_section{
-   display: grid;
-   grid-template-columns: repeat(2,auto);
+    padding: 0px 6px;
+    display: flex;
+    gap: 12px;
+}
+.total_count{
+    width: 25%;
+    padding: 15px 12px;
+    
+   
+}
+.total_count .navigate_btn{
+   
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  
 }
 
-
+.total_count_text h3{
+    font-size: 20px;
+  
+    
+}
 
 
 }

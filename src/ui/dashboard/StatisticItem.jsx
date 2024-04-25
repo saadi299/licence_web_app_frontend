@@ -6,19 +6,21 @@ import Link from "next/link";
 const StatisticItem = ({ iconSrc, label, value, href }) => {
     return (
         <div className={styles["total_count"]}>
-            <div className={styles["logo_div"]}>
-                <Image
-                    src={iconSrc}
-                    width={32}
-                    height={32}
-                    style={{
-                        objectFit: "contain",
-                    }}
-                />
-            </div>
-            <div className={styles["total_count_text"]}>
-                <p>{label}</p>
-                <h3>{value}</h3>
+            <div>
+                <div className={styles["logo_div"]}>
+                    <Image
+                        src={iconSrc}
+                        width={32}
+                        height={32}
+                        style={{
+                            objectFit: "contain",
+                        }}
+                    />
+                </div>
+                <div className={styles["total_count_text"]}>
+                    <p>{label}</p>
+                    <h3>{value}</h3>
+                </div>
             </div>
             <div className={styles["navigate_btn"]}>
                 <Link href={href}>

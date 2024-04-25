@@ -14,13 +14,16 @@ const SideNav = ({ toggleSidebar }) => {
     return (
         <div className={styles["navbar_container"]}>
             <div className={styles["hamburger_title"]}>
-                <Image
-                    src="/images/Logoicon.png"
-                    width={130}
-                    height={30}
-                    alt="ico"
-                />
+                <Link href="/">
+                    <Image
+                        src="/images/Logoicon.png"
+                        width={130}
+                        height={30}
+                        alt="ico"
+                    />
+                </Link>
             </div>
+
             <ul>
                 <div>
                     <Link href="/dashboard" className={styles["main_menu"]}>

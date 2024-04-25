@@ -1,5 +1,5 @@
 import { Inter } from "next/font/google";
-import { Nunito_Sans, Poppins, Manrope } from "next/font/google";
+import { Nunito_Sans, Poppins, Manrope, DM_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/ui/Navbar";
 import Footer from "@/ui/Footer";
@@ -29,12 +29,18 @@ export const manrope_init = Manrope({
     variable: "--font-manrope",
     weight: ["400", "600", "700", "800"],
 });
+export const dm_sans_init = DM_Sans({
+    subsets: ["latin"],
+    display: "swap",
+    variable: "--font-dm-sans",
+    weight: ["400", "500", "600", "700", "800"],
+});
 
 export default function RootLayout({ children }) {
     return (
         <html lang="en">
             <body
-                className={`${inter.className} ${nunito_sans_init.variable} ${poppins_init.variable} ${manrope_init.variable}`}
+                className={`${inter.className} ${nunito_sans_init.variable} ${poppins_init.variable} ${manrope_init.variable} ${dm_sans_init.variable}`}
             >
                 {/* <Navbar /> */}
                 {children}

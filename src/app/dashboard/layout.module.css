@@ -2,8 +2,11 @@
   width: 100%;
   display: flex;
   height: 100vh;
-  position: relative;
+  /* position: relative; */
+  display: flex;
+
 }
+
 .sidebar_mobile_container {
   width: 100%;
   position: absolute;
@@ -19,25 +22,34 @@
 .main_section {
   flex-grow: 1;
   width: 80%;
-  transition: width 0.5s ease;
+  transition: width 0.5s linear;
+  transition: all 0.5s linear;
 }
 
-.expanded {
+.main_section.expanded {
   width: 100%;
 }
 
 .navbar_section {
   position: relative;
+ 
 }
+
 .navbar_toggle {
   position: absolute;
   top: 25px;
   left: 30px;
+  cursor: pointer;
 }
 
-.sidebar {
+.layout_container .sidebar {
   width: 20%;
-  transition: width 0.5s ease;
+  transition: width 0.5s linear;
+  transition: all 0.5s linear;
+position: sticky !important;
+
+
+
 }
 
 .sidebar.collapsed {
