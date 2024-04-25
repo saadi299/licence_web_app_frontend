@@ -3,18 +3,25 @@ import Footer from "@/ui/Footer";
 import Navbar from "@/ui/Navbar";
 import DashbaordStatistics from "@/ui/dashboard/dashboard-statistics";
 import SideNav from "@/ui/dashboard/sidenav";
+import SidenavMobile from "@/ui/dashboard/sidenavMobile";
 import styles from "./layout.module.css";
 import React, { useState } from "react";
 import Image from "next/image";
 
-export default function DashboardLayout({
-    children, // will be a page or nested layout
-}) {
+export default function DashboardLayout({ children }) {
     const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+    const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
 
     const toggleSidebar = () => {
-        console.log("test");
         setIsSidebarCollapsed(!isSidebarCollapsed);
+    };
+
+    const toggleMobileSidebar = () => {
+        console.log("clickmobile");
+        setIsMobileSidebarOpen(!isMobileSidebarOpen);
+    };
+    const closeMobileSidebar = () => {
+        setIsMobileSidebarOpen(false);
     };
 
     return (
@@ -35,11 +42,23 @@ export default function DashboardLayout({
                 <div className={styles["navbar_section"]}>
                     <div className={styles["navbar_toggle"]}>
                         <Image
-                            src="/images/hamburger.png"
+                            src="/images/Menubar.png"
                             width={35}
                             height={35}
                             onClick={toggleSidebar}
                             className={styles["navbar_toggle_image"]}
+                            alt="ham"
+                        />
+                    </div>
+                    <div
+                        className={styles["sidebar_mobile"]}
+                        onClick={toggleMobileSidebar}
+                    >
+                        <Image
+                            src="/images/Menubar.png"
+                            width={35}
+                            height={35}
+                            alt="ham"
                         />
                     </div>
 
@@ -48,6 +67,13 @@ export default function DashboardLayout({
                 <DashbaordStatistics />
                 {children}
                 <Footer />
+            </div>
+            <div
+                className={`${styles["sidebar_mobile_container"]} ${
+                    isMobileSidebarOpen ? styles["open"] : ""
+                }`}
+            >
+                <SidenavMobile closeMobileSidebar={closeMobileSidebar} />
             </div>
         </div>
     );

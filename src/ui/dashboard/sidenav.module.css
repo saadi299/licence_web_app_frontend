@@ -1,12 +1,5 @@
 
-@font-face {
-  font-family: 'manrope-regular';
-  src: url('../../../public/fonts/Manrope-Regular.ttf') format('ttf'),
-}
-@font-face {
-  font-family: 'manrope-medium';
-  src: url('../../../public/fonts/Manrope-Medium.ttf') format('ttf'),
-}
+
 
 
 .navbar_container{
@@ -17,7 +10,8 @@
     padding: 42px 24px 0px 24px;
     /* transition: width 1s linear; */
     transition: all 0.5s ease;
-    font-family: 'manrope-medium';
+    font-family: var(--font-manrope);
+    font-weight: 600;
 }
 .collapsed {
     /* width: 120px; */
@@ -41,12 +35,13 @@ transition: all 0.5s ease;
 .navbar_container ul{
     list-style-type: none;
     font-size: 16px;
-    font-style: 600;
+  
     color: #fff;
     transition: background .5s ease;
     margin-bottom: 24px;
     border-radius: 4px;
-    font-family: 'manrope-medium';
+    font-family: var(--font-manrope);
+    font-weight: 600;
     transition: all 0.5s ease;
    
    
@@ -67,7 +62,8 @@ transition: all 0.5s ease;
     font-size: 14px;
     font-weight: 400;
     color: #ffff;
-    font-family: 'manrope-medium';
+    font-family: var(--font-manrope);
+    font-weight: 600;
     transition: all 0.5s ease;
 }
 
@@ -83,7 +79,8 @@ transition: all 0.5s ease;
     margin-left: 20px;
     border-radius: 4px;
     transition: height 1s ease;
-    font-family: 'manrope-medium';
+    font-family: var(--font-manrope);
+    font-weight: 600;
 }
 /* .list_link li:hover{
     background: #E7EAEE40;
@@ -94,6 +91,11 @@ transition: all 0.5s ease;
  
    
 
+}
+.arrow_icon{
+  position: absolute;
+  right: 12px;
+  top: 4px;
 }
 .list_link li::before {
     content: '';
@@ -140,7 +142,8 @@ transition: all 0.5s ease;
     right: -250px;
     color: #000;
     z-index: 999;
-    font-family: 'manrope-medium';
+    font-family: var(--font-manrope);
+    font-weight: 600;
   }
   .submenu_on_toggle li{
     color: #000 !important;

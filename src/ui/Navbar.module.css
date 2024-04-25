@@ -1,13 +1,6 @@
 
 
-@font-face {
-    font-family: 'manrope-regular';
-    src: url('../../public/fonts/Manrope-Regular.ttf') format('ttf'),
-  }
-  @font-face {
-    font-family: 'manrope-medium';
-    src: url('../../public/fonts/Manrope-Medium.ttf') format('ttf'),
-  }
+
 
 .navbar_container{
     width: 100%;
@@ -27,16 +20,22 @@
     align-items: center;
     gap: 15px;
     position: relative;
+   
+}
+.navbar_content p{
+    font-family: var(--font-manrope);
+    font-weight: 600;
+
 }
 .navbar_content .user_image{
     border-bottom: 50%;
-    
     overflow: hidden;
     height: 50px;
     width: 50px;
 
+
 }
-.navbar_content p{
+.navbar_content Link p{
     color: #191D23;
     font-size: 18px;
     font-family: 'manrope-medium';
@@ -44,22 +43,62 @@
 }
 .user_profile{
     width: 250px;
-    height: 300px;
-    background: #fff;
-    border: 1px solid gray;
+    /* height: 300px; */
+    background: #1F1A36;
     position: absolute;
     top: 80px;
     z-index: 9999;
     padding: 25px;
-    display: flex;
-    flex-direction: column;
+   
     align-items: center;
+    border-radius: 12px;
+    color: #fff;
 
 }
+.user_profile .user_profile_image{
+   display: flex;
+   justify-content: center;
+}
+.user_profile .user_profile_image Image{
+    
+    overflow: hidden;
+    margin: auto;
+
+
+
+}
+
 .user_profile h3{
     font-size: 20px;
-    color: #191D23;
-    font-family: 'manrope-medium';
+    color: #fff;
+    font-family: var(--font-manrope);
+    font-weight: 600;
     padding-top: 15px;
+    text-align: center;
 
+}
+.user_email{
+    color: #fff;
+    font-size: 13px;
+    padding: 10px 0px;
+    text-align: center;
+    font-family: var(--font-manrope);
+    font-weight: 600;
+}
+.profile_menu{
+    padding-top: 20px;
+}
+.profile_menu .profile_menu_link  {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding-bottom: 15px;
+ 
+}
+
+.profile_menu .profile_menu_link Link p{
+    color: #fff !important;
+    font-size: 14px;
+    font-family: var(--font-manrope);
+    font-weight: 400;
 }

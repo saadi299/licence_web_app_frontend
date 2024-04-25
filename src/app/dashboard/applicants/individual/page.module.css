@@ -1,199 +1,160 @@
-.table{
-    width: 95%;
-    margin: auto;
-    overflow-x: auto;
-    background: #fff;
+.table {
+  width: 95%;
+  margin: auto;
+  overflow-x: auto;
+  background: #fff;
 }
-.main_table{
-    width: 95%;
-   
-    overflow-x: scroll;
-    margin: auto;
- 
+.main_table {
+  width: 95%;
+  overflow-x: scroll;
+  margin: auto;
 }
 /* style for ctrl panel  */
-.css-hyum1k-MuiToolbar-root{
+/* .table .main_table > div > div:nth-child(1) > div {
   background-color: red;
-}
-.main_table .tss-1x5mjc5-MUIDataTable-root{
-  background-color: blue;
-}
-
-.main_table .tss-1x5mjc5-MUIDataTable-root .tss-qbo1l6-MUIDataTableToolbar-actions {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  justify-content: flex-end;
-  margin-bottom: 20px;
-  background: blue !important;
-}
-
-.tss-qbo1l6-MUIDataTableToolbar-actions span:nth-of-type(3) {
-  width: 120px;
-  height: 60px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border: 1px solid gray;
-  border-radius: 5px;
-}
-
-
+} */
 
 /* style end of ctrl panel */
-.custom_table table thead tr{
+.custom_table table {
+  margin-top: 25px;
+  border-radius: 8px;
+  padding: 20px;
+}
+.custom_table table thead tr {
   height: 44px;
 }
 .custom_table table thead tr th {
- 
-    background-color: #eaeaea;
-    font-family: "Poppins", sans-serif;
-    
-    font-size: 15px;
-    color: #000;
-    font-weight: bold;
-   
-  }
-  .css-1ex1afd-MuiTableCell-root{
-    font-size: 15px;
-   
-  }
-  .custom_table tbody td{
-    font-size: 14px;
-    color: #323C47;
-  }
-  .custom_table tbody td:nth-child(2){
+  background-color: #eaeaea;
+  font-family: var(--font-poppins);
 
-    text-align: left;
-    width: 160px;
-    
-      
-   
-     }
-  .custom_table tbody td:nth-child(3){
+  font-size: 15px;
+  color: #000;
+  font-weight: bold;
+}
 
- text-align: left;
- width: 160px;
- 
-   
+.custom_table tbody td {
+  font-size: 14px;
+  color: #323c47;
+}
+.custom_table tbody td:nth-child(2) {
+  text-align: left;
+  width: 160px;
+}
+.custom_table tbody td:nth-child(3) {
+  text-align: left;
+  width: 160px;
+}
+.custom_table tbody td:nth-child(4) {
+  text-align: left;
+  width: 180px;
+}
+.custom_table tbody td:nth-child(6) {
+  text-align: left;
+  width: 240px;
+}
+.custom_table tbody td:nth-child(7) {
+  text-align: left;
+  width: 160px;
+}
+.custom_table tbody td:nth-child(9) {
+  text-align: left;
+  width: 160px;
+}
+.custom_table tbody td:nth-child(10) {
+  text-align: left;
+  width: 200px;
+}
+.custom_table tbody td:nth-child(11) {
+  width: 170px;
+  font-size: 12px;
+}
+.action_icon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
 
-  }
-  .custom_table tbody td:nth-child(4){
+/*  */
+.custom_modal_container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 
-    text-align: left;
-    width: 180px;
-    
-      
-   
-     }
-     .custom_table tbody td:nth-child(6){
+.custom_modal {
+  background-color: white;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  width: 620px;
+}
 
-      text-align: left;
-      width: 240px;
-      
-        
-     
-       }
-       .custom_table tbody td:nth-child(7){
+.modal_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 15px;
+  border-bottom: 1px solid gray;
+}
 
-        text-align: left;
-        width: 160px;
-        
-          
-       
-         }
-         .custom_table tbody td:nth-child(9){
+.modal_header h2 {
+  margin: 0;
+  padding-left: 30px;
+  padding-top: 25px;
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+}
 
-          text-align: left;
-          width: 160px;
-          
-            
-         
-           }
-           .custom_table tbody td:nth-child(10){
-
-            text-align: left;
-            width: 160px;
-            
-              
-           
-             }
-  .custom_table tbody td:nth-child(11){
-    width: 170px;
-    font-size: 12px;
- 
-   
-
-  }
+.close_button {
+  cursor: pointer;
+  font-size: 24px;
+  color: #333;
+  padding-top: 11px;
+  padding-right: 14px;
+  margin: 0;
+}
+.modal_content {
+  padding: 30px;
+}
+.user_licence_status {
+  display: flex;
+  justify-content: space-between;
+  color: #1e3241;
+  font-size: 14px;
+}
+.user_name {
+  font-size: 28px;
+  padding: 10px 0px;
+}
+.user_address {
+  display: flex;
+  justify-content: space-between;
+  font-size: 16px;
+  color: #626d78;
+}
+.user_activity {
+  width: 100%;
+  height: 150px;
+  background-color: #f7f7f7;
+  margin-top: 35px;
+  border-radius: 4px;
+  padding: 20px;
+}
+.user_activity p:nth-child(1) {
+  color: #7a7a7a;
+  font-size: 14px;
+  padding-bottom: 15px;
+}
+.user_activity_timing{
+  width: 50%;
+  display: flex;
+  justify-content: space-between;
   
-
-  .css-hz1bth-MuiDialog-container .css-1t1j96h-MuiPaper-root-MuiDialog-paper {
-   max-width: 350px ;
-   min-width: 350px;
-   border: 1px solid red;
-   overflow: hidden;
-
- 
-    /* main modal */
-  }
-  .modal_header {
-    margin: 0;
-    padding: 0;
-  }
-  .css-ypiqx9-MuiDialogContent-root h2 {
-    
-    padding: 0;
-    border-bottom: 1px solid gray;
-    padding-left: 15px;
-    padding-top: 15px;
   
-    /* header */
-  }
-  
-  .details_modal{
-
-    
-
-  }
-  .modal_content {
-    /* padding-left: 15px;
-    padding-top: 12px; */
-    overflow: hidden;
-   
- 
-  }
-  .status_bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .modal_content h1 {
-    margin: 0;
-    padding: 0;
-    font-size: 28px;
-    font-family: "Poppins", sans-serif;
-    font-weight: 400;
-  }
-  .user_address {
-    display: flex;
-    justify-content: space-between;
-  }
-  .details_address {
-    display: flex;
-  }
-  .modal_header{
-    position: relative;
-    border-bottom: 1px solid #E8E8E8;
-    font-size: 22px;
-    padding-bottom: 15px;
-    margin: 0;
-  }
-  .close_details_modal{
-    position: absolute;
-    top: 0px;
-    right: 0px;
-    font-size: 25px;
-    color: #000;
-    margin: 0;
-    padding: 0;
-  }
+}

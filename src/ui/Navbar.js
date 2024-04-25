@@ -1,36 +1,35 @@
 "use client";
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import styles from "./Navbar.module.css";
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Navbar() {
-    const [showProfile, setShowProfile] = useState(false);
+    const [showUserProfile, setShowUserProfile] = useState(false);
     const profileRef = useRef(null);
-
-    const toggleUser = (e) => {
-        e.stopPropagation();
-        if (showProfile) {
-            setShowProfile(false);
-        } else {
-            setShowProfile(true);
-        }
-    };
+    const userImageRef = useRef(null);
 
     useEffect(() => {
-        function handleClickOutside(event) {
+        const handleClickOutside = (event) => {
             if (
                 profileRef.current &&
-                !profileRef.current.contains(event.target)
+                !profileRef.current.contains(event.target) &&
+                !userImageRef.current.contains(event.target)
             ) {
-                setShowProfile(false);
+                setShowUserProfile(false);
             }
-        }
+        };
 
         document.addEventListener("mousedown", handleClickOutside);
+
         return () => {
             document.removeEventListener("mousedown", handleClickOutside);
         };
-    }, [profileRef]);
+    }, []);
+
+    const toggleUser = () => {
+        setShowUserProfile(!showUserProfile);
+    };
 
     return (
         <div className={styles.navbar_container}>
@@ -38,6 +37,7 @@ export default function Navbar() {
                 <p>Harry Porter</p>
 
                 <div
+                    ref={userImageRef}
                     className={styles.user_image}
                     style={{
                         objectFit: "contain",
@@ -53,17 +53,13 @@ export default function Navbar() {
                             objectFit: "contain",
                             borderRadius: "50%",
                         }}
+                        alt="user"
                     />
                 </div>
-                {showProfile && (
-                    <div ref={profileRef} className={styles.user_profile}>
-                        <div
-                            className={styles.user_image}
-                            style={{
-                                objectFit: "contain",
-                                borderRadius: "50%",
-                            }}
-                        >
+
+                {showUserProfile && (
+                    <div ref={profileRef} className={styles["user_profile"]}>
+                        <div className={styles["user_profile_image"]}>
                             <Image
                                 src="/images/user.png"
                                 width={50}
@@ -72,9 +68,64 @@ export default function Navbar() {
                                     objectFit: "contain",
                                     borderRadius: "50%",
                                 }}
+                                alt="user"
                             />
                         </div>
                         <h3>Harry Porter</h3>
+                        <p className={styles["user_email"]}>harry@gmail.com</p>
+                        <div className={styles["profile_menu"]}>
+                            <ul>
+                                <Link
+                                    href="/dashboard"
+                                    className={styles["profile_menu_link"]}
+                                >
+                                    <Image
+                                        src="/images/Dashboard.png"
+                                        width={20}
+                                        height={20}
+                                        alt=""
+                                    />
+                                    <p>Dashboard</p>
+                                </Link>
+                            </ul>
+                            <ul>
+                                <Link
+                                    href="/categories"
+                                    className={styles["profile_menu_link"]}
+                                >
+                                    <Image
+                                        src="/images/Categories.png"
+                                        width={20}
+                                        height={20}
+                                        alt=""
+                                    />
+                                    <p>Categories</p>
+                                </Link>
+                            </ul>
+                            <ul className={styles["profile_menu_link"]}>
+                                <Image
+                                    src="/images/List.png"
+                                    width={20}
+                                    height={20}
+                                    alt=""
+                                />
+                                <p>List</p>
+                            </ul>
+                            <ul>
+                                <Link
+                                    href="/settings"
+                                    className={styles["profile_menu_link"]}
+                                >
+                                    <Image
+                                        src="/images/Settings.png"
+                                        width={20}
+                                        height={20}
+                                        alt=""
+                                    />
+                                    <p>Settings</p>
+                                </Link>
+                            </ul>
+                        </div>
                     </div>
                 )}
             </div>

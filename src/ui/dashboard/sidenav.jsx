@@ -13,8 +13,13 @@ const SideNav = ({ toggleSidebar }) => {
 
     return (
         <div className={styles["navbar_container"]}>
-            <div className={styles["hamburger_title"]} onClick={toggleSidebar}>
-                <Image src="/images/logo.png" width={50} height={40} />
+            <div className={styles["hamburger_title"]}>
+                <Image
+                    src="/images/Logoicon.png"
+                    width={130}
+                    height={30}
+                    alt="ico"
+                />
             </div>
             <ul>
                 <div>
@@ -51,6 +56,14 @@ const SideNav = ({ toggleSidebar }) => {
                         alt=""
                     />
                     <p>List</p>
+                </div>
+                <div className={styles["arrow_icon"]} onClick={toggleList}>
+                    <Image
+                        src="/images/Arrow3.png"
+                        width={9}
+                        height={5}
+                        alt=""
+                    />
                 </div>
                 {showList && (
                     <div>
