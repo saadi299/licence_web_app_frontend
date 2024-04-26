@@ -4,46 +4,42 @@ import { createTheme, ThemeProvider } from "@mui/material/styles";
 import styles from "./page.module.css";
 import { useEffect, useState } from "react";
 import usersData from "../../../../../public/data/usersData.json";
-import GiftIcon from "@mui/icons-material/Redeem";
-import Image from "next/image";
+// import GiftIcon from "@mui/icons-material/Redeem";
+// import Image from "next/image";
+import DeleteIcon from "@mui/icons-material/Delete";
+import InfoIcon from "@mui/icons-material/Info";
+import AttachEmailIcon from "@mui/icons-material/AttachEmail";
 
 export default function page() {
     const getMuiTheme = () => createTheme({});
-    const [originalData, setOriginalData] = useState([]);
+    const [tablelData, setTableData] = useState([]);
     const [data, setData] = useState([]);
     const [selectedRow, setSelectedRow] = useState(null);
-    const [modalOpen, setModalOpen] = useState(false);
+    const [detailsModalOpen, setDetailsModalOpen] = useState(false);
 
     useEffect(() => {
-        setOriginalData(usersData.map((user) => ({ ...user })));
+        setTableData(usersData.map((user) => ({ ...user })));
         setData(usersData.map((user) => ({ ...user })));
     }, []);
 
-    const handleViewDetails = (index) => {
+    const viewDetailsData = (index) => {
         setSelectedRow(index);
-        setModalOpen(true);
+        setDetailsModalOpen(true);
     };
 
-    const handleCloseModal = () => {
+    const closeDetailsModal = () => {
         setSelectedRow(null);
-        setModalOpen(false);
+        setDetailsModalOpen(false);
     };
 
-    const handleDelete = (index) => {
+    const deleteRow = (index) => {
         const newData = [...data];
         newData.splice(index, 1);
         setData(newData);
         setSelectedRow(null);
     };
 
-    const handleDeleteRow = (index) => {
-        const newData = [...data];
-        newData.splice(index, 1);
-        setData(newData);
-        setSelectedRow(null);
-    };
-
-    const getCellStyle = (status) => {
+    const getStatusCellStyle = (status) => {
         let backgroundColor, fontColor;
 
         switch (status) {
@@ -95,7 +91,7 @@ export default function page() {
 
             options: {
                 customBodyRender: (value) => {
-                    return <div style={getCellStyle(value)}>{value}</div>;
+                    return <div style={getStatusCellStyle(value)}>{value}</div>;
                 },
             },
         },
@@ -127,18 +123,20 @@ export default function page() {
                 customBodyRender: (value, tableMeta) => {
                     return (
                         <div className={styles["action_icon"]}>
-                            <div
+                            {/* <div onClick={() => viewDetailsData(tableMeta.rowIndex)}>
+                <Image
+                  src="/images/View.png"
+                  width={22}
+                  height={20}
+                  alt="details"
+                />
+              </div> */}
+                            <InfoIcon
                                 onClick={() =>
-                                    handleViewDetails(tableMeta.rowIndex)
+                                    viewDetailsData(tableMeta.rowIndex)
                                 }
-                            >
-                                <Image
-                                    src="/images/View.png"
-                                    width={22}
-                                    height={20}
-                                    alt="details"
-                                />
-                            </div>
+                                style={{ color: "#9B45BD", cursor: "pointer" }}
+                            />
 
                             {/* <div>
                                 <Image
@@ -149,9 +147,9 @@ export default function page() {
                                 />
                             </div> */}
 
-                            <div
+                            {/* <div
                                 onClick={() =>
-                                    handleDeleteRow(tableMeta.rowIndex)
+                                    deleteRowRow(tableMeta.rowIndex)
                                 }
                             >
                                 <Image
@@ -160,7 +158,11 @@ export default function page() {
                                     height={18}
                                     alt="delete"
                                 />
-                            </div>
+                            </div> */}
+                            <DeleteIcon
+                                onClick={() => deleteRow(tableMeta.rowIndex)}
+                                style={{ color: "#C35F4F", cursor: "pointer" }}
+                            />
                         </div>
                     );
                 },
@@ -177,12 +179,32 @@ export default function page() {
         customToolbarSelect: (selectedRows, displayData, setSelectedRows) => {
             return (
                 <div className={styles["gift_selection"]}>
-                    <div
+                    {/* <div
+            onClick={() => {
+              const selectedIndexes = Object.keys(selectedRows.data);
+              deleteRow(selectedIndexes[0]);
+              setSelectedRows([]);
+              const selectedIds = selectedIndexes.map((index) =>
+                parseInt(data[index].id)
+              );
+              console.log("ids=" + "[" + selectedIds.join(",") + "]");
+              window.alert("Delete ids=[" + selectedIds.join(",") + "]");
+            }}
+          >
+            <Image
+              src="/images/Delete.png"
+              width={14}
+              height={18}
+              alt="delete"
+            />
+          </div> */}
+                    <DeleteIcon
+                        style={{ color: "#C35F4F", cursor: "pointer" }}
                         onClick={() => {
                             const selectedIndexes = Object.keys(
                                 selectedRows.data
                             );
-                            handleDelete(selectedIndexes[0]);
+                            deleteRow(selectedIndexes[0]);
                             setSelectedRows([]);
                             const selectedIds = selectedIndexes.map((index) =>
                                 parseInt(data[index].id)
@@ -194,16 +216,10 @@ export default function page() {
                                 "Delete ids=[" + selectedIds.join(",") + "]"
                             );
                         }}
-                    >
-                        <Image
-                            src="/images/Delete.png"
-                            width={14}
-                            height={18}
-                            alt="delete"
-                        />
-                    </div>
-                    <GiftIcon
-                        style={{ color: "green", cursor: "pointer" }}
+                    />
+
+                    <AttachEmailIcon
+                        style={{ color: "#004F6E", cursor: "pointer" }}
                         onClick={() => {
                             const selectedIndexes = Object.keys(
                                 selectedRows.data
@@ -260,17 +276,17 @@ export default function page() {
                         Individual Page
                     </div>
 
-                    {modalOpen && (
+                    {detailsModalOpen && (
                         <div
                             className={styles["custom_modal_container"]}
-                            onClick={handleCloseModal}
+                            onClick={closeDetailsModal}
                         >
                             <div className={styles["custom_modal"]}>
                                 <div className={styles["modal_header"]}>
                                     <h2>Details</h2>
 
                                     <p
-                                        onClick={handleCloseModal}
+                                        onClick={closeDetailsModal}
                                         className={styles["close_button"]}
                                     >
                                         &#215;

@@ -10,7 +10,7 @@ export default function Navbar() {
     const userImageRef = useRef(null);
 
     useEffect(() => {
-        const handleClickOutside = (event) => {
+        const handleClickOutsideClose = (event) => {
             if (
                 profileRef.current &&
                 !profileRef.current.contains(event.target) &&
@@ -20,10 +20,10 @@ export default function Navbar() {
             }
         };
 
-        document.addEventListener("mousedown", handleClickOutside);
+        document.addEventListener("mousedown", handleClickOutsideClose);
 
         return () => {
-            document.removeEventListener("mousedown", handleClickOutside);
+            document.removeEventListener("mousedown", handleClickOutsideClose);
         };
     }, []);
 
@@ -32,13 +32,13 @@ export default function Navbar() {
     };
 
     return (
-        <div className={styles.navbar_container}>
-            <div className={styles.navbar_content}>
+        <div className={styles["navbar_container"]}>
+            <div className={styles["navbar_content"]}>
                 <p>Harry Porter</p>
 
                 <div
                     ref={userImageRef}
-                    className={styles.user_image}
+                    className={styles["user_image"]}
                     style={{
                         objectFit: "contain",
                         borderRadius: "50%",

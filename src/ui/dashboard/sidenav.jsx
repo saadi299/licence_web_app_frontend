@@ -5,10 +5,10 @@ import styles from "./sidenav.module.css";
 import Image from "next/image";
 
 const SideNav = ({ toggleSidebar }) => {
-    const [showList, setShowList] = useState(false);
+    const [showListLink, setShowListLink] = useState(false);
 
-    const toggleList = () => {
-        setShowList(!showList);
+    const toggleListLink = () => {
+        setShowListLink(!showListLink);
     };
 
     return (
@@ -51,7 +51,7 @@ const SideNav = ({ toggleSidebar }) => {
                 </div>
             </ul>
             <ul className={styles["list_link"]}>
-                <div onClick={toggleList} className={styles["main_menu"]}>
+                <div onClick={toggleListLink} className={styles["main_menu"]}>
                     <Image
                         src="/images/List.png"
                         width={30}
@@ -60,7 +60,7 @@ const SideNav = ({ toggleSidebar }) => {
                     />
                     <p>List</p>
                 </div>
-                <div className={styles["arrow_icon"]} onClick={toggleList}>
+                <div className={styles["arrow_icon"]} onClick={toggleListLink}>
                     <Image
                         src="/images/Arrow3.png"
                         width={9}
@@ -68,24 +68,14 @@ const SideNav = ({ toggleSidebar }) => {
                         alt=""
                     />
                 </div>
-                {showList && (
+                {showListLink && (
                     <div>
-                        <li className={styles["all_list_link"]}>All</li>
+                        <li>All</li>
                         <li>Unprocessed</li>
                         <li>Send</li>
                         <li>Archived</li>
                     </div>
                 )}
-                {/* <div
-                    className={`${styles["submenu_on_toggle"]} ${
-                        isCollapsed && isHovered ? "" : styles["hidden"]
-                    }`}
-                >
-                    <li>All</li>
-                    <li>Unprocessed</li>
-                    <li>Send</li>
-                    <li>Archived</li>
-                </div> */}
             </ul>
             <ul>
                 <div>

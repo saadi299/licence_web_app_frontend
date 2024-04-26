@@ -5,10 +5,10 @@ import Link from "next/link";
 import Image from "next/image";
 
 export default function sidenavMobile({ closeMobileSidebar }) {
-    const [showList, setShowList] = useState(false);
+    const [showListLink, setShowListLink] = useState(false);
 
-    const toggleList = () => {
-        setShowList(!showList);
+    const toggleListLink = () => {
+        setShowListLink(!showListLink);
     };
 
     return (
@@ -54,7 +54,10 @@ export default function sidenavMobile({ closeMobileSidebar }) {
                     </div>
                 </ul>
                 <ul className={styles["list_link"]}>
-                    <div onClick={toggleList} className={styles["main_menu"]}>
+                    <div
+                        onClick={toggleListLink}
+                        className={styles["main_menu"]}
+                    >
                         <Image
                             src="/images/List.png"
                             width={30}
@@ -63,7 +66,7 @@ export default function sidenavMobile({ closeMobileSidebar }) {
                         />
                         <p>List</p>
                     </div>
-                    {showList && (
+                    {showListLink && (
                         <div>
                             <li className={styles["all_list_link"]}>All</li>
                             <li>Unprocessed</li>

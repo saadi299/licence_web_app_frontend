@@ -28,7 +28,7 @@ export default function DashboardLayout({ children }) {
         <div className={styles["layout_container"]}>
             <div
                 className={`${styles["sidebar"]} ${
-                    isSidebarCollapsed ? styles["collapsed"] : ""
+                    isSidebarCollapsed ? styles["collapsed_sidebar"] : ""
                 }`}
             >
                 <SideNav toggleSidebar={toggleSidebar} />
@@ -36,10 +36,14 @@ export default function DashboardLayout({ children }) {
 
             <div
                 className={`${styles["main_section"]} ${
-                    isSidebarCollapsed ? styles["expanded"] : ""
+                    isSidebarCollapsed ? styles["expanded_main_section"] : ""
                 }`}
             >
-                <div className={styles["navbar_section"]}>
+                <div
+                    className={`${styles["navbar_section"]} ${
+                        isSidebarCollapsed ? styles["collapsed_sidebar"] : ""
+                    }`}
+                >
                     <div className={styles["navbar_toggle"]}>
                         <Image
                             src="/images/Menubar.png"
@@ -65,13 +69,15 @@ export default function DashboardLayout({ children }) {
                     <Navbar />
                 </div>
 
-                <DashbaordStatistics />
-                {children}
-                <Footer />
+                <div className={styles["table_dashboard_container"]}>
+                    <DashbaordStatistics />
+                    {children}
+                    <Footer />
+                </div>
             </div>
             <div
                 className={`${styles["sidebar_mobile_container"]} ${
-                    isMobileSidebarOpen ? styles["open"] : ""
+                    isMobileSidebarOpen ? styles["open_mobile_sidebar"] : ""
                 }`}
             >
                 <SidenavMobile closeMobileSidebar={closeMobileSidebar} />
