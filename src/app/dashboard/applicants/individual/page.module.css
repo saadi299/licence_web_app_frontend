@@ -14,12 +14,67 @@
 /* .table .main_table > div > div:nth-child(1) > div {
   background-color: red;
 } */
+/* table .main_table > div > div:nth-child(1) > div {
+  padding: 25px 0px 10px 0px;
+  display: flex;
+  justify-content: end;
+  gap: 12px;
+} */
+/* dropdown */
+.table .main_table > div > div:nth-child(1) > div {
+  padding: 25px 0px 10px 0px;
+  display: flex;
+  /* justify-content: space-around; */
+  justify-content: end;
+  /* gap: 12px; */
+}
+.dropdown_month {
+  background-color: transparent;
+  border: 1px solid gray;
+  outline: none;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  /* width: 100px;
+  height: 45px; */
+  padding: 8px 12px;
+  border-radius: 3px;
+  font-size: 14px;
+  color: #191d23;
+  position: relative;
+}
+.dropdown_month_select_section {
+  position: absolute;
+  top: 70px;
+  right: 30px;
+  z-index: 999;
+  background-color: #fff;
+  width: 180px;
+  border-radius: 8px;
+  text-align: center;
+  padding: 20px 0px;
+  box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px,
+    rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+}
+.dropdown_item {
+  padding: 10px 0px;
+  transition: background .5s ease;
+  cursor: pointer;
+
+  
+}
+.dropdown_item:hover{
+  color: #fff;
+  background: #004F6E;
+}
 table .main_table > div > div:nth-child(1) > div {
   padding: 25px 0px 10px 0px;
   display: flex;
   justify-content: end;
   gap: 12px;
 }
+
+/* dropdown */
 
 .custom_table table {
   min-width: 1360px;
@@ -57,14 +112,13 @@ table .main_table > div > div:nth-child(1) > div {
   padding-left: 0 !important;
 }
 
-
 .custom_table tbody td {
   font-size: 12px;
   color: #323c47;
   font-family: var(--font-poppins);
   font-weight: 500;
- padding-top: 5px;
- padding-bottom: 5px;
+  padding-top: 5px;
+  padding-bottom: 5px;
 }
 .custom_table tbody td:nth-child(2) {
   text-align: left;
@@ -126,6 +180,7 @@ table .main_table > div > div:nth-child(1) > div {
   justify-content: center;
   align-items: center;
   font-family: var(--font-poppins);
+
 }
 
 .custom_modal {
@@ -133,11 +188,12 @@ table .main_table > div > div:nth-child(1) > div {
   border-radius: 4px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
   width: 620px;
+  padding: 0px 25px 25px 25px;
 }
 
 .modal_header {
   display: flex;
-  justify-content: space-between;
+  justify-content: space-between !important;
   align-items: center;
   padding-bottom: 15px;
   border-bottom: 1px solid gray;
@@ -145,8 +201,8 @@ table .main_table > div > div:nth-child(1) > div {
 
 .modal_header h2 {
   margin: 0;
-  padding-left: 30px;
-  padding-top: 25px;
+  /* padding-left: 30px;
+  padding-top: 25px; */
   margin: 0;
   font-size: 22px;
   font-family: var(--font-poppins);
@@ -163,6 +219,8 @@ table .main_table > div > div:nth-child(1) > div {
 }
 .modal_content {
   padding: 30px;
+  display: flex;
+  flex-direction: column;
 }
 .user_licence_status {
   display: flex;
@@ -171,6 +229,11 @@ table .main_table > div > div:nth-child(1) > div {
   font-size: 14px;
   font-family: var(--font-poppins);
   font-weight: 400;
+}
+.user_licence_status p:nth-child(2) {
+  background-color: #ffdddd;
+  padding: 5px;
+  border-radius: 3px;
 }
 .user_name {
   font-size: 28px;
@@ -188,12 +251,26 @@ table .main_table > div > div:nth-child(1) > div {
 }
 .user_activity {
   width: 100%;
+  height: 200px;
   background-color: #f7f7f7;
   margin-top: 35px;
   border-radius: 4px;
   padding: 20px;
   font-family: var(--font-poppins);
   font-weight: 400;
+  overflow-y: scroll;
+  scrollbar-width: thin;
+  /* scrollbar-color: #fff #f0f0f0; */
+  scrollbar-color: #B8FFCC #f0f0f0;
+}
+.user_activity::-webkit-scrollbar-track {
+  background: #f0f0f0;
+
+}
+
+.user_activity::-webkit-scrollbar-thumb {
+  background: #fff;
+  border-radius: 10px;
 }
 .user_activity p:nth-child(1) {
   color: #7a7a7a;
@@ -240,10 +317,10 @@ table .main_table > div > div:nth-child(1) > div {
   }
   /* modal  */
   .custom_modal {
-    width: 520px;
+    width: 450px;
   }
   .user_activity_timing {
-    width: 70%;
+    width: 90%;
   }
   .modal_header h2 {
     font-size: 18px;
@@ -253,5 +330,11 @@ table .main_table > div > div:nth-child(1) > div {
   }
   .user_address {
     font-size: 15px;
+  }
+  .user_activity p:nth-child(1) {
+    font-size: 12px;
+  }
+  .user_activity p:nth-child(2) {
+    font-size: 12px;
   }
 }

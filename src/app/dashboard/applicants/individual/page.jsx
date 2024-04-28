@@ -4,11 +4,11 @@ import { createTheme, ThemeProvider } from "@mui/material/styles";
 import styles from "./page.module.css";
 import { useEffect, useState } from "react";
 import usersData from "../../../../../public/data/usersData.json";
-// import GiftIcon from "@mui/icons-material/Redeem";
 // import Image from "next/image";
 import DeleteIcon from "@mui/icons-material/Delete";
 import InfoIcon from "@mui/icons-material/Info";
 import AttachEmailIcon from "@mui/icons-material/AttachEmail";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 
 export default function page() {
     const getMuiTheme = () => createTheme({});
@@ -16,6 +16,30 @@ export default function page() {
     const [data, setData] = useState([]);
     const [selectedRow, setSelectedRow] = useState(null);
     const [detailsModalOpen, setDetailsModalOpen] = useState(false);
+    const [showDropdownMonth, setShowDropdownMonth] = useState(false);
+    const [selectedMonth, setSelectedMonth] = useState(null);
+    const toggleDropdownMonth = () => {
+        setShowDropdownMonth(!showDropdownMonth);
+    };
+
+    const toggleMonthSelect = (month) => {
+        setSelectedMonth(month);
+        setShowDropdownMonth(false);
+    };
+    const months = [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December",
+    ];
 
     useEffect(() => {
         setTableData(usersData.map((user) => ({ ...user })));
@@ -123,14 +147,6 @@ export default function page() {
                 customBodyRender: (value, tableMeta) => {
                     return (
                         <div className={styles["action_icon"]}>
-                            {/* <div onClick={() => viewDetailsData(tableMeta.rowIndex)}>
-                <Image
-                  src="/images/View.png"
-                  width={22}
-                  height={20}
-                  alt="details"
-                />
-              </div> */}
                             <InfoIcon
                                 onClick={() =>
                                     viewDetailsData(tableMeta.rowIndex)
@@ -138,27 +154,6 @@ export default function page() {
                                 style={{ color: "#9B45BD", cursor: "pointer" }}
                             />
 
-                            {/* <div>
-                                <Image
-                                    src="/images/Edit.png"
-                                    width={20}
-                                    height={20}
-                                    alt="edit"
-                                />
-                            </div> */}
-
-                            {/* <div
-                                onClick={() =>
-                                    deleteRowRow(tableMeta.rowIndex)
-                                }
-                            >
-                                <Image
-                                    src="/images/Delete.png"
-                                    width={14}
-                                    height={18}
-                                    alt="delete"
-                                />
-                            </div> */}
                             <DeleteIcon
                                 onClick={() => deleteRow(tableMeta.rowIndex)}
                                 style={{ color: "#C35F4F", cursor: "pointer" }}
@@ -169,6 +164,30 @@ export default function page() {
             },
         },
     ];
+    const CustomToolbar = () => (
+        <>
+            <button
+                className={styles["dropdown_month"]}
+                onClick={toggleDropdownMonth}
+            >
+                <p>{selectedMonth ? selectedMonth : "Monthly"}</p>
+                <KeyboardArrowDownIcon />
+            </button>
+            {showDropdownMonth && (
+                <div className={styles["dropdown_month_select_section"]}>
+                    {months.map((month, index) => (
+                        <div
+                            key={index}
+                            className={styles["dropdown_item"]}
+                            onClick={() => toggleMonthSelect(month)}
+                        >
+                            {month}
+                        </div>
+                    ))}
+                </div>
+            )}
+        </>
+    );
 
     const options = {
         filterType: "checkbox",
@@ -176,28 +195,10 @@ export default function page() {
         print: true,
         search: true,
         viewColumns: true,
+        customToolbar: () => <CustomToolbar />,
         customToolbarSelect: (selectedRows, displayData, setSelectedRows) => {
             return (
                 <div className={styles["gift_selection"]}>
-                    {/* <div
-            onClick={() => {
-              const selectedIndexes = Object.keys(selectedRows.data);
-              deleteRow(selectedIndexes[0]);
-              setSelectedRows([]);
-              const selectedIds = selectedIndexes.map((index) =>
-                parseInt(data[index].id)
-              );
-              console.log("ids=" + "[" + selectedIds.join(",") + "]");
-              window.alert("Delete ids=[" + selectedIds.join(",") + "]");
-            }}
-          >
-            <Image
-              src="/images/Delete.png"
-              width={14}
-              height={18}
-              alt="delete"
-            />
-          </div> */}
                     <DeleteIcon
                         style={{ color: "#C35F4F", cursor: "pointer" }}
                         onClick={() => {
@@ -264,7 +265,7 @@ export default function page() {
                         options={options}
                         className={styles["custom_table"]}
                     />
-                    <div
+                    {/* <div
                         style={{
                             width: "100%",
                             height: "100%",
@@ -274,7 +275,7 @@ export default function page() {
                         }}
                     >
                         Individual Page
-                    </div>
+                    </div> */}
 
                     {detailsModalOpen && (
                         <div
@@ -367,6 +368,26 @@ export default function page() {
                                                 >
                                                     <p>Send 2 :</p>
                                                     <p>19-02-2022</p>
+                                                </div>
+                                                <div
+                                                    className={
+                                                        styles[
+                                                            "user_activity_timing"
+                                                        ]
+                                                    }
+                                                >
+                                                    <p>Send 3:</p>
+                                                    <p>17-02-2023</p>
+                                                </div>
+                                                <div
+                                                    className={
+                                                        styles[
+                                                            "user_activity_timing"
+                                                        ]
+                                                    }
+                                                >
+                                                    <p>Send 4:</p>
+                                                    <p>17-05-2023</p>
                                                 </div>
                                             </div>
                                         </div>

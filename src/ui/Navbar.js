@@ -125,6 +125,17 @@ export default function Navbar() {
                                     <p>Settings</p>
                                 </Link>
                             </ul>
+                            <ul>
+                                <div className={styles["profile_menu_link"]}>
+                                    <Image
+                                        src="/images/logout.png"
+                                        width={20}
+                                        height={25}
+                                        alt=""
+                                    />
+                                    <p>Logout</p>
+                                </div>
+                            </ul>
                         </div>
                     </div>
                 )}

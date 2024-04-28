@@ -39,14 +39,14 @@ const SideNav = ({ toggleSidebar }) => {
             </ul>
             <ul>
                 <div>
-                    <Link href="/categories" className={styles["main_menu"]}>
+                    <Link href="/users" className={styles["main_menu"]}>
                         <Image
                             src="/images/Categories.png"
                             width={30}
                             height={30}
                             alt=""
                         />
-                        <p>Categories</p>
+                        <p>Users</p>
                     </Link>
                 </div>
             </ul>
@@ -58,7 +58,7 @@ const SideNav = ({ toggleSidebar }) => {
                         height={30}
                         alt=""
                     />
-                    <p>List</p>
+                    <p>Individual Applicants</p>
                 </div>
                 <div className={styles["arrow_icon"]} onClick={toggleListLink}>
                     <Image

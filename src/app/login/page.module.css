@@ -1,0 +1,37 @@
+.login_section{
+    width: 100%;
+    min-height: 100vh;
+    background-color:F5F5F5;
+    display: flex;
+}
+.left_container{
+    flex: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.right_container{
+    flex: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Left-container  */
+.brand_image{
+    position: relative;
+    left: 50px;
+    width: 60%;
+    height: 60%;
+}
+
+
+/* Right-container  */
+.auth_form{
+    position: relative;
+    right: 50px;
+    width: 60%;
+    height: 80%;
+    background-color: #FFFFFF;
+}

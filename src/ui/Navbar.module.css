@@ -72,11 +72,23 @@
   .profile_menu {
     padding-top: 20px;
   }
+  .profile_menu ul{
+    border-radius: 4px;
+    padding: 10px 8px;
+ transition: background .5s ease;
+
+   
+  
+  }
+  .profile_menu ul:hover{
+   background:#e7eaee40 ;
+    
+  }
   .profile_menu .profile_menu_link {
     display: flex;
     gap: 12px;
     align-items: center;
-    padding-bottom: 15px;
+    /* padding-bottom: 15px; */
   }
   
   .profile_menu .profile_menu_link Link p {
@@ -88,6 +100,12 @@
   @media (max-width: 1366px) {
     .navbar_content p {
       font-size: 15px;
+    }
+    .navbar_content p:nth-child(1) {
+      font-family: var(--font-manrope);
+      
+      font-size: 14px;
+   
     }
   }
   
