@@ -7,28 +7,28 @@ const DashbaordStatistics = () => {
             <h2> Dashbaord</h2>
             <div className={styles["statistics_section"]}>
                 <StatisticItem
-                    iconSrc="/Total.png"
+                    iconSrc="/images/Total.png"
                     label="Total"
                     value="80,089"
-                    href="/categories"
+                   
                 />
                 <StatisticItem
-                    iconSrc="/Unprocessed.png"
+                    iconSrc="/images/Unprocessed.png"
                     label="Unprocessed"
                     value="53,089"
-                    href="/categories"
+                   
                 />
                 <StatisticItem
-                    iconSrc="/Send.png"
+                    iconSrc="/images/Send.png"
                     label="Send"
                     value="43,089"
-                    href="/categories"
+                    
                 />
                 <StatisticItem
-                    iconSrc="/Archived.png"
+                    iconSrc="/images/Archived.png"
                     label="Archived"
                     value="23,089"
-                    href="/categories"
+                  
                 />
             </div>
         </div>

@@ -47,13 +47,18 @@
   background: #e7eaee40;
 }
 
-.navbar_container ul li {
+.navbar_container .collapsed_nav_link{
   font-size: 14px;
   font-weight: 400;
   color: #ffff;
   font-family: var(--font-manrope);
   font-weight: 600;
   transition: all 0.5s ease;
+
+}
+
+.navbar_container ul li {
+  
 }
 
 
