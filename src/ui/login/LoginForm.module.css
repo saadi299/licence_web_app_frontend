@@ -25,6 +25,7 @@
     color: #1b1c21;
     position: relative;
     top: -10px;
+    cursor: pointer;
   }
   
   @media screen and (max-width: 481px) {

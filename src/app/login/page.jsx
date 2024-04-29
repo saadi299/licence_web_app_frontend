@@ -30,7 +30,6 @@ export default function LoginPage() {
                         <div className={styles["form_title_1"]}>Hello! let's get started</div>
                         <div className={styles["form_title_2"]}>Sign in to continue.</div>
                         <LoginForm/>
-                        {/* <CustomMuiTextField /> */}
                     </div>
                 </div>
             </div>
