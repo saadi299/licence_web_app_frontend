@@ -3,7 +3,7 @@ import styles from "./dashboard-statistics.module.css";
 import Image from "next/image";
 import Link from "next/link";
 
-const StatisticItem = ({ iconSrc, label, value }) => {
+const StatisticItem = ({ iconSrc, label, value, href }) => {
     return (
         <div className={styles["total_statistics_value"]}>
             <div>
@@ -24,7 +24,7 @@ const StatisticItem = ({ iconSrc, label, value }) => {
                 </div>
             </div>
             <div className={styles["navigate_btn"]}>
-                <Link href='#'>
+                <Link href={href}>
                     <Image
                         src="/images/Arrow2.png"
                         width={12}

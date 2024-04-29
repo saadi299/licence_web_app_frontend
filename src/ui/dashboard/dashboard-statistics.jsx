@@ -10,25 +10,25 @@ const DashbaordStatistics = () => {
                     iconSrc="/images/Total.png"
                     label="Total"
                     value="80,089"
-                   
+                    href="/categories"
                 />
                 <StatisticItem
                     iconSrc="/images/Unprocessed.png"
                     label="Unprocessed"
                     value="53,089"
-                   
+                    href="/categories"
                 />
                 <StatisticItem
                     iconSrc="/images/Send.png"
                     label="Send"
                     value="43,089"
-                    
+                    href="/categories"
                 />
                 <StatisticItem
                     iconSrc="/images/Archived.png"
                     label="Archived"
                     value="23,089"
-                  
+                    href="/categories"
                 />
             </div>
         </div>

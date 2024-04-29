@@ -30,6 +30,12 @@ export default function Navbar() {
     const toggleUser = () => {
         setShowUserProfile(!showUserProfile);
     };
+    // for list
+    const [showListLink, setShowListLink] = useState(false);
+
+    const toggleListLink = () => {
+        setShowListLink(!showListLink);
+    };
 
     return (
         <div className={styles["navbar_container"]}>
@@ -102,14 +108,27 @@ export default function Navbar() {
                                     <p>Categories</p>
                                 </Link>
                             </ul>
-                            <ul className={styles["profile_menu_link"]}>
-                                <Image
-                                    src="/images/List.png"
-                                    width={20}
-                                    height={20}
-                                    alt=""
-                                />
-                                <p>List</p>
+                            <ul
+                                className={styles["profile_menu_list_link"]}
+                                onClick={toggleListLink}
+                            >
+                                <div>
+                                    <Image
+                                        src="/images/List.png"
+                                        width={20}
+                                        height={20}
+                                        alt=""
+                                    />
+                                    <p>Individual Applicants</p>
+                                </div>
+                                {showListLink && (
+                                    <div>
+                                        <li>All</li>
+                                        <li>Unprocessed</li>
+                                        <li>Send</li>
+                                        <li>Archived</li>
+                                    </div>
+                                )}
                             </ul>
                             <ul>
                                 <Link
@@ -131,7 +150,7 @@ export default function Navbar() {
                                         src="/images/logout.png"
                                         width={20}
                                         height={25}
-                                        alt=""
+                                        alt="icon"
                                     />
                                     <p>Logout</p>
                                 </div>

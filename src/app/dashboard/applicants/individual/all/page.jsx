@@ -2,22 +2,52 @@
 import MUIDataTable from "mui-datatables";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import styles from "./page.module.css";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import usersData from "../../../../../../public/data/usersData.json";
 // import Image from "next/image";
 import DeleteIcon from "@mui/icons-material/Delete";
 import InfoIcon from "@mui/icons-material/Info";
 import AttachEmailIcon from "@mui/icons-material/AttachEmail";
+// import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 
 export default function page() {
-    const getMuiTheme = () => createTheme({});
+    const getMuiTheme = () =>
+        createTheme({
+            components: {
+                MUIDataTablePagination: {
+                    styleOverrides: {
+                        root: {
+                            color: "#000",
+
+                            borderTop: "none",
+                            boxShadow: "none",
+                            textAlign: "center",
+                        },
+                        toolbar: {
+                            width: "100%",
+                            display: "flex",
+                            justifyContent: "flex-start",
+                        },
+                        navContainer: {
+                            justifyContent: "flex-start",
+                        },
+                        active: {
+                            color: "#fff",
+                        },
+                    },
+                },
+            },
+        });
+
     const [tablelData, setTableData] = useState([]);
     const [data, setData] = useState([]);
     const [selectedRow, setSelectedRow] = useState(null);
     const [detailsModalOpen, setDetailsModalOpen] = useState(false);
     const [showDropdownMonth, setShowDropdownMonth] = useState(false);
     const [selectedMonth, setSelectedMonth] = useState(null);
+    const dropdownRef = useRef(null);
     const toggleDropdownMonth = () => {
         setShowDropdownMonth(!showDropdownMonth);
     };
@@ -26,6 +56,23 @@ export default function page() {
         setSelectedMonth(month);
         setShowDropdownMonth(false);
     };
+
+    useEffect(() => {
+        const closeDropdownMonth = (event) => {
+            if (
+                dropdownRef.current &&
+                !dropdownRef.current.contains(event.target)
+            ) {
+                setShowDropdownMonth(false);
+            }
+        };
+
+        document.addEventListener("mousedown", closeDropdownMonth);
+
+        return () => {
+            document.removeEventListener("mousedown", closeDropdownMonth);
+        };
+    }, []);
     const months = [
         "January",
         "February",
@@ -91,7 +138,7 @@ export default function page() {
         return {
             backgroundColor,
             color: fontColor,
-            padding: "5px 10px",
+            // padding: "5px 10px",
             borderRadius: "5px",
         };
     };
@@ -171,10 +218,18 @@ export default function page() {
                 onClick={toggleDropdownMonth}
             >
                 <p>{selectedMonth ? selectedMonth : "Monthly"}</p>
-                <KeyboardArrowDownIcon />
+
+                {showDropdownMonth ? (
+                    <KeyboardArrowUpIcon />
+                ) : (
+                    <KeyboardArrowDownIcon />
+                )}
             </button>
             {showDropdownMonth && (
-                <div className={styles["dropdown_month_select_section"]}>
+                <div
+                    ref={dropdownRef}
+                    className={styles["dropdown_month_select_section"]}
+                >
                     {months.map((month, index) => (
                         <div
                             key={index}
@@ -194,6 +249,7 @@ export default function page() {
         download: true,
         print: true,
         search: true,
+        pagination: true,
         viewColumns: true,
         customToolbar: () => <CustomToolbar />,
         customToolbarSelect: (selectedRows, displayData, setSelectedRows) => {
@@ -207,11 +263,14 @@ export default function page() {
                             );
                             deleteRow(selectedIndexes[0]);
                             setSelectedRows([]);
-                            const selectedIds = selectedIndexes.map((index) =>
-                                parseInt(data[index].id)
+                            const selectedIds = selectedRows.data.map((row) =>
+                                parseInt(data[row.index].id)
                             );
                             console.log(
-                                "ids=" + "[" + selectedIds.join(",") + "]"
+                                "delete ids=" +
+                                    "[" +
+                                    selectedIds.join(",") +
+                                    "]"
                             );
                             window.alert(
                                 "Delete ids=[" + selectedIds.join(",") + "]"
@@ -222,21 +281,18 @@ export default function page() {
                     <AttachEmailIcon
                         style={{ color: "#004F6E", cursor: "pointer" }}
                         onClick={() => {
-                            const selectedIndexes = Object.keys(
-                                selectedRows.data
+                            const selectedIds = selectedRows.data.map((row) =>
+                                parseInt(data[row.index].id)
                             );
-                            const selectedIds = selectedIndexes.map((index) =>
-                                parseInt(data[index].id)
-                            );
+                            setSelectedRows([]);
                             console.log(
-                                "ids=" + "[" + selectedIds.join(",") + "]"
+                                "gift ids=" + "[" + selectedIds.join(",") + "]"
                             );
                             window.alert(
                                 "Gift sent to ids=[" +
                                     selectedIds.join(",") +
                                     "]"
                             );
-                            // setSelectedRows([]);
                         }}
                     />
                 </div>

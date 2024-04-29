@@ -153,6 +153,58 @@
       "city": "Pabna",
       "postCode": "4004",
       "date_first_listed_on_website": "30-09-2023"
+    },
+    {
+      "id": "22",
+      "name": "Clex Clice",
+      "preferredName": "Clex",
+  
+      "licence": "Sales Person",
+      "status": "Send 1",
+      "street": "3 No. Road,Dewan Bazar",
+      "suburb": "Bidar Market",
+      "city": "Pabna",
+      "postCode": "4004",
+      "date_first_listed_on_website": "30-09-2023"
+    },
+    {
+      "id": "24",
+      "name": "Dlex Clice",
+      "preferredName": "Dlex",
+  
+      "licence": "Sales Person",
+      "status": "Send 2",
+      "street": "3 No. Road,Dewan Bazar",
+      "suburb": "Bidar Market",
+      "city": "Pabna",
+      "postCode": "4004",
+      "date_first_listed_on_website": "30-09-2023"
+    },
+    {
+      "id": "26",
+      "name": "Clex Clice",
+      "preferredName": "Clex",
+  
+      "licence": "Sales Person",
+      "status": "Send 1",
+      "street": "3 No. Road,Dewan Bazar",
+      "suburb": "Bidar Market",
+      "city": "Pabna",
+      "postCode": "4004",
+      "date_first_listed_on_website": "30-09-2023"
+    },
+    {
+      "id": "28",
+      "name": "Dlex Clice",
+      "preferredName": "Dlex",
+  
+      "licence": "Sales Person",
+      "status": "Send 2",
+      "street": "3 No. Road,Dewan Bazar",
+      "suburb": "Bidar Market",
+      "city": "Pabna",
+      "postCode": "4004",
+      "date_first_listed_on_website": "30-09-2023"
     }
   ]
   

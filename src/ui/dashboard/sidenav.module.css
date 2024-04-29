@@ -47,7 +47,7 @@
   background: #e7eaee40;
 }
 
-.navbar_container .collapsed_nav_link{
+.navbar_container ul li {
   font-size: 14px;
   font-weight: 400;
   color: #ffff;
@@ -56,31 +56,27 @@
   transition: all 0.5s ease;
 }
 
-.navbar_container ul li {
-  
+.list_link {
+  position: relative;
+  cursor: pointer;
+  padding-right: 10px;
 }
-
-
+.arrow_icon {
+  position: absolute;
+  right: 5px;
+  top: 4px;
+}
 .list_link li {
   padding: 8px;
   margin-bottom: 5px;
   margin-left: 20px;
-  border-radius: 4px;
   transition: height 1s ease;
   font-family: var(--font-manrope);
   font-weight: 600;
   cursor: pointer;
+  border-bottom: 1px solid rgba(255, 255, 255, 0);
 }
 
-.list_link {
-  position: relative;
-  cursor: pointer;
-}
-.arrow_icon {
-  position: absolute;
-  right: 12px;
-  top: 4px;
-}
 .list_link li::before {
   content: "";
   position: absolute;
@@ -95,7 +91,9 @@
 .list_link li {
   padding-left: 16px;
   margin-top: -5px;
- 
+}
+.list_link li:hover {
+  padding-left: 20px;
 }
 
 .main_menu {
