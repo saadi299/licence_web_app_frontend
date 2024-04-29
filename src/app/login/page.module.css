@@ -26,7 +26,6 @@
     height: 60%;
 }
 
-
 /* Right-container  */
 .auth_form{
     position: relative;
@@ -34,4 +33,34 @@
     width: 60%;
     height: 80%;
     background-color: #FFFFFF;
+    border: 0.5px solid #878787;
+    border-radius: 10px;
+    padding: 45px 35px;
+    color: black;
+}
+.form_logo{
+    font-size: 39px;
+    font-weight: 700;
+    color: #17617D;
+    text-align: center;
+    font-family: var(--font-poppins);
+}
+
+.form_title_1{
+    margin-top: 30px;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: #17617D;
+    font-family: var(--font-poppins);
+}
+.form_title_2{
+    font-size: 0.9rem;
+    font-weight: 400;
+    line-height: 1;
+    color: #17617D;
+    font-family: var(--font-poppins);
+    margin-bottom: 25px;
+
 }

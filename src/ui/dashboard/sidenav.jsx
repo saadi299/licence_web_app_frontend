@@ -45,7 +45,7 @@ const SideNav = ({ toggleSidebar }) => {
         </div>
         {showListLink && (
           <div>
-            <Link href="/dashboard/all" className={styles['collapsed_nav_link']}>
+            <Link href="/dashboard/applicants/individual/all" className={styles['collapsed_nav_link']}>
               <li>All</li>
             </Link>
             <li>Unprocessed</li>
