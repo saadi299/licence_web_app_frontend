@@ -12,7 +12,7 @@ import AttachEmailIcon from "@mui/icons-material/AttachEmail";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 
-export default function page() {
+export default function Page() {
     const getMuiTheme = () =>
         createTheme({
             components: {
