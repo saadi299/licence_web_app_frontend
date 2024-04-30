@@ -42,7 +42,7 @@ const CustomMuiPasswordField = ({ field, form, style, disabled, ...props }) => {
             {...props}
             fullWidth
             variant="outlined"
-            type={showPassword ? 'text' : 'text'}
+            type={showPassword ? 'text' : 'password'}
             error={showError}
             helperText={showError && errors[name]}
             sx={textFieldStyle}

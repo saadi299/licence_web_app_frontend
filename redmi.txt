@@ -1,5 +1,9 @@
 git clone https://saadi.techlogicians@gitlab.com/saadi.techlogicians/licence_web_app_frontend.git
 
+
+git clone https://saadi.techlogicians@gitlab.com/saadi.techlogicians/licence_web_app_backend.git
+
+
 1) To install :
 	npm install
 
