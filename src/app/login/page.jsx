@@ -1,4 +1,4 @@
-'use client'
+"use client";
 import styles from "./page.module.css";
 import Image from "next/image";
 import authBgImage from "../../../public/images/auth-pages/auth_bg.png";
@@ -15,7 +15,7 @@ export default function LoginPage() {
                             src={authBgImage}
                             alt="Auth Background Image"
                             fill
-                            sizes="100vw"
+                            // sizes="100vw"
                             priority
                             style={{
                                 objectFit: "contain",
@@ -27,9 +27,13 @@ export default function LoginPage() {
                 <div className={styles["right_container"]}>
                     <div className={styles["auth_form"]}>
                         <div className={styles["form_logo"]}>Deloitte.</div>
-                        <div className={styles["form_title_1"]}>Hello! let's get started</div>
-                        <div className={styles["form_title_2"]}>Sign in to continue.</div>
-                        <LoginForm/>
+                        <div className={styles["form_title_1"]}>
+                            Hello! let's get started
+                        </div>
+                        <div className={styles["form_title_2"]}>
+                            Sign in to continue.
+                        </div>
+                        <LoginForm />
                     </div>
                 </div>
             </div>
