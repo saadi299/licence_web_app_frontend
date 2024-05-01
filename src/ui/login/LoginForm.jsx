@@ -64,7 +64,7 @@ export default function LoginForm() {
 
     const loginAPI = async (email, password) => {
       // TokenService.isAuthenticated()
-      const baseUrl = "http://localhost:8000";
+      const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
       const apiUrl = `${baseUrl}/users/login/`;
       try {
           const payload = {
@@ -94,12 +94,15 @@ export default function LoginForm() {
           return response;
       } catch (error) {
           console.log("error", error);
+          setError({
+                  status: true,
+                  message: error.message,
+              });
           // throw new Error(error.response.data.error);
       }
     };
     
 
-    
 
     const handleSubmit = async (values) => {
         console.log("values", values);
@@ -109,6 +112,7 @@ export default function LoginForm() {
         if (loginResponse.status === 200){
           router.push("/dashboard/applicants/individual/all");
         }
+        
     };
 
     const handleSuccessSnackbarClose = () => {

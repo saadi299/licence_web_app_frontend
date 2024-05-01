@@ -12,43 +12,52 @@ import AttachEmailIcon from "@mui/icons-material/AttachEmail";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import IsAuth from "../../../../../../utils/isAuth";
+import { axiosInstance } from "@/services/axios";
+import axios from "axios";
+import TokenService from "@/services/tokenService";
+import ApplicantDetailModal from "@/ui/dashboard/applicants/ApplicantDetailModal";
 
-const Page = () => {
-    const getMuiTheme = () =>
-        createTheme({
-            components: {
-                MUIDataTablePagination: {
-                    styleOverrides: {
-                        root: {
-                            color: "#000",
 
-                            borderTop: "none",
-                            boxShadow: "none",
-                            textAlign: "center",
-                        },
-                        toolbar: {
-                            width: "100%",
-                            display: "flex",
-                            justifyContent: "flex-start",
-                        },
-                        navContainer: {
-                            justifyContent: "flex-start",
-                        },
-                        active: {
-                            color: "#fff",
-                        },
+const getMuiTheme = () =>
+    createTheme({
+        components: {
+            MUIDataTablePagination: {
+                styleOverrides: {
+                    root: {
+                        color: "#000",
+
+                        borderTop: "none",
+                        boxShadow: "none",
+                        textAlign: "center",
+                    },
+                    toolbar: {
+                        width: "100%",
+                        display: "flex",
+                        justifyContent: "flex-start",
+                    },
+                    navContainer: {
+                        justifyContent: "flex-start",
+                    },
+                    active: {
+                        color: "#fff",
                     },
                 },
             },
-        });
+        },
+    });
 
-    const [tablelData, setTableData] = useState([]);
+const AllIndividualApplicantsList = () => {
     const [data, setData] = useState([]);
-    const [selectedRow, setSelectedRow] = useState(null);
+    const [selectedRowId, setSelectedRowId] = useState(null);
     const [detailsModalOpen, setDetailsModalOpen] = useState(false);
     const [showDropdownMonth, setShowDropdownMonth] = useState(false);
     const [selectedMonth, setSelectedMonth] = useState(null);
     const dropdownRef = useRef(null);
+
+    // API 
+    const [localApplicantsData, setLocalApplicantsData] = useState([])
+    console.log('localApplicantsData', localApplicantsData)
+
     const toggleDropdownMonth = () => {
         setShowDropdownMonth(!showDropdownMonth);
     };
@@ -74,6 +83,7 @@ const Page = () => {
             document.removeEventListener("mousedown", closeDropdownMonth);
         };
     }, []);
+
     const months = [
         "January",
         "February",
@@ -90,17 +100,16 @@ const Page = () => {
     ];
 
     useEffect(() => {
-        setTableData(usersData.map((user) => ({ ...user })));
         setData(usersData.map((user) => ({ ...user })));
     }, []);
 
     const viewDetailsData = (index) => {
-        setSelectedRow(index);
+        setSelectedRowId(index);
         setDetailsModalOpen(true);
     };
 
     const closeDetailsModal = () => {
-        setSelectedRow(null);
+        setSelectedRowId(null);
         setDetailsModalOpen(false);
     };
 
@@ -108,7 +117,7 @@ const Page = () => {
         const newData = [...data];
         newData.splice(index, 1);
         setData(newData);
-        setSelectedRow(null);
+        setSelectedRowId(null);
     };
 
     const getStatusCellStyle = (status) => {
@@ -123,7 +132,7 @@ const Page = () => {
                 backgroundColor = "#F2ECFF";
                 fontColor = "#8A45AA";
                 break;
-            case "Send 1":
+            case "Sent":
                 backgroundColor = "#E8FFEE";
                 fontColor = "#45AA6D";
                 break;
@@ -145,6 +154,13 @@ const Page = () => {
     };
 
     const columns = [
+        {
+            name: "id",
+            label: "ID",
+            options:{
+                display:false,
+            }
+        },
         {
             name: "name",
             label: "Name",
@@ -197,13 +213,13 @@ const Page = () => {
                         <div className={styles["action_icon"]}>
                             <InfoIcon
                                 onClick={() =>
-                                    viewDetailsData(tableMeta.rowIndex)
+                                    viewDetailsData(tableMeta.rowData[0])
                                 }
                                 style={{ color: "#9B45BD", cursor: "pointer" }}
                             />
 
                             <DeleteIcon
-                                onClick={() => deleteRow(tableMeta.rowIndex)}
+                                onClick={() => deleteRow(tableMeta.rowData[0])}
                                 style={{ color: "#C35F4F", cursor: "pointer" }}
                             />
                         </div>
@@ -253,71 +269,91 @@ const Page = () => {
         pagination: true,
         viewColumns: true,
         customToolbar: () => <CustomToolbar />,
-        customToolbarSelect: (selectedRows, displayData, setSelectedRows) => {
+        customToolbarSelect: (selectedRowIds, displayData, setselectedRowIds) => {
             return (
                 <div className={styles["gift_selection"]}>
                     <DeleteIcon
                         style={{ color: "#C35F4F", cursor: "pointer" }}
-                        onClick={() => {
-                            const selectedIndexes = Object.keys(
-                                selectedRows.data
-                            );
-                            deleteRow(selectedIndexes[0]);
-                            setSelectedRows([]);
-                            const selectedIds = selectedRows.data.map((row) =>
-                                parseInt(data[row.index].id)
-                            );
-                            console.log(
-                                "delete ids=" +
-                                    "[" +
-                                    selectedIds.join(",") +
-                                    "]"
-                            );
-                            window.alert(
-                                "Delete ids=[" + selectedIds.join(",") + "]"
-                            );
-                        }}
+                        onClick={alert('Delete')}
                     />
 
                     <AttachEmailIcon
                         style={{ color: "#004F6E", cursor: "pointer" }}
-                        onClick={() => {
-                            const selectedIds = selectedRows.data.map((row) =>
-                                parseInt(data[row.index].id)
-                            );
-                            setSelectedRows([]);
-                            console.log(
-                                "gift ids=" + "[" + selectedIds.join(",") + "]"
-                            );
-                            window.alert(
-                                "Gift sent to ids=[" +
-                                    selectedIds.join(",") +
-                                    "]"
-                            );
-                        }}
+                        onClick={alert('send email')}
                     />
                 </div>
             );
         },
     };
 
+
+    // API Calling 
+
+    // async function fetchApplicants(){
+    //     try{
+    //         const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+    //         const apiUrl = `${baseUrl}/licence-applicants/individual/all/`;
+    //         const accessToken = TokenService.getAccessToken()
+    //         const headers = {
+    //             'Authorization' : `Bearer ${accessToken}`
+    //         }
+    //         console.log('accessToken', accessToken)
+    //         const response = await axios.get(apiUrl, {headers})
+    //         console.log('RResponse',response)
+    //         setLocalApplicantsData(response.data.results)
+    //     }catch(error){
+    //         console.error('An error occured', error.message)
+    //     }
+    // }
+
+    async function fetchApplicants(){
+        try{
+            const response = await axiosInstance.get('/licence-applicants/individual/all/')
+            setLocalApplicantsData(response.data.results)
+        }catch(error){
+            console.error('An error occured', error.message)
+        }
+    }
+
+    // Execute the function to fetch user
+    useEffect(() => {
+        fetchApplicants();
+    }, [])
+
+
+    const muiApplicantListData = localApplicantsData.map((applicant, index) => ({
+        serialNumber: index + 1, // Auto-incremented serial number
+        id: applicant.id,
+        name: applicant.name,
+        preferredName: applicant.preferred_name,
+        licence: applicant.licence_class,
+        status: applicant.status,
+        street: applicant.street,
+        suburb: applicant.suburb,
+        city: applicant.city,
+        postCode: applicant.postal_code,
+        date_first_listed_on_website: applicant.date_first_listed_on_website,
+      }));
+
+
     return (
         <div className={styles["table"]}>
             <div className={styles["main_table"]}>
                 <ThemeProvider theme={getMuiTheme()}>
                     <MUIDataTable
-                        data={data.map((item) => [
-                            item.name,
-                            item.preferredName,
-                            item.licence,
-                            item.status,
-                            item.street,
-                            item.suburb,
-                            item.city,
-                            item.postCode,
-                            item.date_first_listed_on_website,
-                            item.action,
-                        ])}
+                        data = {muiApplicantListData}
+                        // data={data.map((item) => [
+                        //     item.name,
+                        //     item.preferredName,
+                        //     item.licence,
+                        //     item.status,
+                        //     item.street,
+                        //     item.suburb,
+                        //     item.city,
+                        //     item.postCode,
+                        //     item.date_first_listed_on_website,
+                        //     item.action,
+                        // ])}
                         columns={columns}
                         options={options}
                         className={styles["custom_table"]}
@@ -334,7 +370,9 @@ const Page = () => {
                         Individual Page
                     </div> */}
 
-                    {detailsModalOpen && (
+                    {detailsModalOpen && <ApplicantDetailModal selectedRowId={selectedRowId} setDetailsModalOpen={setDetailsModalOpen} setSelectedRowId={setSelectedRowId}/>}
+
+                    {/* {detailsModalOpen && (
                         <div
                             className={styles["custom_modal_container"]}
                             onClick={closeDetailsModal}
@@ -351,7 +389,7 @@ const Page = () => {
                                     </p>
                                 </div>
                                 <div className={styles["modal_content"]}>
-                                    {selectedRow !== null && (
+                                    {selectedRowId !== null && (
                                         <div>
                                             <div
                                                 className={
@@ -361,14 +399,14 @@ const Page = () => {
                                                 }
                                             >
                                                 <p>
-                                                    {data[selectedRow].licence}
+                                                    licence class
                                                 </p>
                                                 <p>
-                                                    {data[selectedRow].status}
+                                                    pending
                                                 </p>
                                             </div>
                                             <h3 className={styles["user_name"]}>
-                                                {data[selectedRow].name}
+                                                arkan
                                             </h3>
                                             <div
                                                 className={
@@ -376,11 +414,11 @@ const Page = () => {
                                                 }
                                             >
                                                 <p>
-                                                    {data[selectedRow].street}
+                                                   road 15
                                                 </p>
                                                 <p>
-                                                    {data[selectedRow].suburb},
-                                                    {data[selectedRow].city}
+                                                    nikunja,
+                                                    dhaka
                                                 </p>
                                             </div>
                                             <div
@@ -398,10 +436,7 @@ const Page = () => {
                                                 >
                                                     <p>Date First Listed on:</p>
                                                     <p>
-                                                        {
-                                                            data[selectedRow]
-                                                                .date_first_listed_on_website
-                                                        }
+                                                        first listed date : 1-2-2024
                                                     </p>
                                                 </div>
 
@@ -452,11 +487,11 @@ const Page = () => {
                                 </div>
                             </div>
                         </div>
-                    )}
+                    )} */}
                 </ThemeProvider>
             </div>
         </div>
     );
-}
+};
 
-export default IsAuth(Page)
+export default IsAuth(AllIndividualApplicantsList);

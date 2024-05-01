@@ -1,17 +1,18 @@
 import axios from "axios";
+import TokenService from "./tokenService";
 
 const axiosInstance = axios.create({
-    baseURL: "https://example.com/api/",
-    headers: { "Request-Origin": "website" },
+    baseURL: process.env.NEXT_PUBLIC_BASE_URL,
 });
 
 axiosInstance.interceptors.request.use((config) => {
-    const accessToken = localStorage.getItem("token");
+    const accessToken = TokenService.getAccessToken();
 
     //checking if accessToken exists
     if (accessToken) {
-        config.headers["Authorization"] = accessToken;
+        config.headers["Authorization"] = `Bearer ${accessToken}`;
     }
+    console.log("test2");
     return config;
 });
 
@@ -22,7 +23,8 @@ axiosInstance.interceptors.response.use(
         const { response, config } = error;
         //checking if error is Aunothorized error
         if (response.status === 401) {
-            let refreshToken = localStorage.getItem("refreshToken");
+            console.log("test3");
+            let refreshToken = TokenService.getRefreshToken();
             if (refreshToken) {
                 //if refresh token exists in local storage proceed
                 try {
@@ -46,6 +48,7 @@ axiosInstance.interceptors.response.use(
         }
         //clear local storage and log user out
         logout();
+        console.log("test4");
         return error;
     }
 );
@@ -53,8 +56,7 @@ axiosInstance.interceptors.response.use(
 const logout = () => {
     console.log("Logout Function called");
     //handle logout
-    localStorage.removeItem("accessToken");
-    localStorage.removeItem("refreshToken");
+    TokenService.removeUserFromLocalStorage();
 };
 
 const handleLogin = (email, password) => {
