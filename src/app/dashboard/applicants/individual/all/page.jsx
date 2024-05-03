@@ -3,7 +3,7 @@ import MUIDataTable from "mui-datatables";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import styles from "./page.module.css";
 import { useEffect, useState, useRef } from "react";
-import usersData from "../../../../../../public/data/usersData.json";
+// import usersData from "../../../../../../public/data/usersData.json";
 // import Image from "next/image";
 import DeleteIcon from "@mui/icons-material/Delete";
 import InfoIcon from "@mui/icons-material/Info";
@@ -47,7 +47,7 @@ const getMuiTheme = () =>
     });
 
 const AllIndividualApplicantsList = () => {
-    const [data, setData] = useState([]);
+    // const [data, setData] = useState([]);
     const [selectedRowId, setSelectedRowId] = useState(null);
     const [detailsModalOpen, setDetailsModalOpen] = useState(false);
     const [showDropdownMonth, setShowDropdownMonth] = useState(false);
@@ -99,32 +99,23 @@ const AllIndividualApplicantsList = () => {
         "December",
     ];
 
-    useEffect(() => {
-        setData(usersData.map((user) => ({ ...user })));
-    }, []);
-
+  
     const viewDetailsData = (index) => {
         setSelectedRowId(index);
         setDetailsModalOpen(true);
     };
 
-    const closeDetailsModal = () => {
-        setSelectedRowId(null);
-        setDetailsModalOpen(false);
-    };
-
+   
     const deleteRow = (index) => {
-        const newData = [...data];
-        newData.splice(index, 1);
-        setData(newData);
-        setSelectedRowId(null);
+        console.log('deleteRow', index)
+       
     };
 
     const getStatusCellStyle = (status) => {
         let backgroundColor, fontColor;
 
         switch (status) {
-            case "Archived":
+            case "archived":
                 backgroundColor = "#FFDDDD";
                 fontColor = "#AA4545";
                 break;
@@ -132,7 +123,7 @@ const AllIndividualApplicantsList = () => {
                 backgroundColor = "#F2ECFF";
                 fontColor = "#8A45AA";
                 break;
-            case "Sent":
+            case "sent":
                 backgroundColor = "#E8FFEE";
                 fontColor = "#45AA6D";
                 break;
@@ -182,6 +173,10 @@ const AllIndividualApplicantsList = () => {
                     return <div style={getStatusCellStyle(value)}>{value}</div>;
                 },
             },
+        },
+        {
+            name:"sentCount",
+            label: "Count"
         },
         {
             name: "street",
@@ -262,33 +257,18 @@ const AllIndividualApplicantsList = () => {
         </>
     );
 
-
-
-
-
     // Action Handler
 
     const handleDeleteMultipleCheckedIds = (selectedIds, setSelectedRows) => {
         // Perform deletion logic using selectedIds
         console.log("Selected IDs to delete:", selectedIds);
-    
-        // Example: Use selectedIds to filter or delete data
-        const updatedData = data.filter((item) => !selectedIds.includes(item.id));
-    
-        // Update the table data and clear selected rows
-        setData(updatedData);
-        setSelectedRows([]);
     };
     
     const handleEmailMultipleCheckedIds = (selectedIds, setSelectedRows) => {
         // Perform email sending logic using selectedIds
         console.log("Sending emails to IDs:", selectedIds);
-    
-        // Clear selected rows after action
-        setSelectedRows([]);
     };
   
-
 
     const options = {
         filterType: "checkbox",
@@ -350,6 +330,7 @@ const AllIndividualApplicantsList = () => {
 
     // Execute the function to fetch user
     useEffect(() => {
+        console.log('Use effect called')
         fetchApplicants();
     }, []);
 
@@ -361,6 +342,7 @@ const AllIndividualApplicantsList = () => {
             preferredName: applicant.preferred_name,
             licence: applicant.licence_class,
             status: applicant.status,
+            sentCount: applicant.letter_sent_count,
             street: applicant.street,
             suburb: applicant.suburb,
             city: applicant.city,
@@ -369,6 +351,11 @@ const AllIndividualApplicantsList = () => {
                 applicant.date_first_listed_on_website,
         })
     );
+
+
+
+    /// Removed 
+    
 
     return (
         <div className={styles["table"]}>

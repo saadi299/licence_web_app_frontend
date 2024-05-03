@@ -8,12 +8,13 @@ import { axiosInstance } from "@/services/axios";
 export default function ApplicantDetailModal(props) {
     const [localApplicantDetail, setLocalApplicantDetail] = useState({});
     console.log("localApplicantDetail", localApplicantDetail);
-
     console.log("props.selectedRowId", props.selectedRowId);
     const closeDetailsModal = () => {
         // props.setSelectedRowId(null);
         props.setDetailsModalOpen(false);
     };
+
+  
 
     // API Calling
 
@@ -35,6 +36,7 @@ export default function ApplicantDetailModal(props) {
     useEffect(() => {
         if (props.selectedRowId !== null) {
             fetchApplicantDetail();
+            
         }
     }, [props.selectedRowId]);
 
@@ -82,7 +84,6 @@ export default function ApplicantDetailModal(props) {
                             <div className={styles["user_activity_timing"]}>
                                 <p>Date First Listed on:</p>
                                 <p>
-                                    first listed date :
                                     {
                                         localApplicantDetail.date_first_listed_on_website
                                     }
@@ -91,34 +92,24 @@ export default function ApplicantDetailModal(props) {
 
                             {localApplicantDetail.letters_sent &&
                                 localApplicantDetail.letters_sent.length > 0 &&
-                                localApplicantDetail.letters_sent.map((index, detail) => {
-                                    <div
-                                        className={
-                                            styles["user_activity_timing"]
-                                        }
-                                    >
-                                        <p>Send {index} :</p>
-                                        <p>{detail.id}</p>
-                                    </div>;
-                                })}
+                                localApplicantDetail.letters_sent.map(
+                                    (detail, index) => (
+                                        <div
+                                            key= {index}
+                                            className={
+                                                styles["user_activity_timing"]
+                                            }
+                                        >
+                                            <p>Send {index + 1}:</p>
+                                            <p>{detail.formatted_send_date}</p>
+                                        </div>
+                                    )
+                                )}
 
-                            <div className={styles["user_activity_timing"]}>
-                                    <p>Send 1:</p>
-                                    <p>17-02-2022</p>
-                                </div>
-
-                                <div className={styles["user_activity_timing"]}>
-                                    <p>Send 2 :</p>
-                                    <p>19-02-2022</p>
-                                </div>
-                                <div className={styles["user_activity_timing"]}>
-                                    <p>Send 3:</p>
-                                    <p>17-02-2023</p>
-                                </div>
-                                <div className={styles["user_activity_timing"]}>
-                                    <p>Send 4:</p>
-                                    <p>17-05-2023</p>
-                                </div>
+                            {/* <div className={styles["user_activity_timing"]}>
+                                <p>Send 4:</p>
+                                <p>17-05-2023</p>
+                            </div> */}
                         </div>
                     </div>
                 </div>
