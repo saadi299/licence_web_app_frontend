@@ -134,14 +134,14 @@ table .main_table > div > div:nth-child(1) > div {
   width: 180px;
 }
 .custom_table tbody td:nth-child(5) {
-  text-align: left;
+  text-align: center;
 }
 .custom_table tbody td:nth-child(5) div > div {
   width: 110px;
   padding: 5px;
 }
 .custom_table tbody td:nth-child(6) {
-  text-align: left;
+  text-align: center;
   width: 240px;
 }
 .custom_table tbody td:nth-child(7) {

@@ -3,13 +3,19 @@ import React, { useState, useRef, useEffect } from "react";
 import styles from "./Navbar.module.css";
 import Image from "next/image";
 import Link from "next/link";
+import TokenService from "@/services/tokenService";
+import { useRouter } from "next/navigation";
 
 export default function Navbar() {
+    const router = useRouter();
     const [showUserProfile, setShowUserProfile] = useState(false);
     const profileRef = useRef(null);
     const userImageRef = useRef(null);
+    const [loggedInUser, setLoggedInUser] = useState({})
+    console.log('loggedInUser', loggedInUser)
 
     useEffect(() => {
+        setLoggedInUser(TokenService.getAuthUserDetail())
         const handleClickOutsideClose = (event) => {
             if (
                 profileRef.current &&
@@ -37,10 +43,16 @@ export default function Navbar() {
         setShowListLink(!showListLink);
     };
 
+    const logoutHandler = () =>{
+        TokenService.removeUserFromLocalStorage();
+        router.push("/login");
+
+    }
+
     return (
         <div className={styles["navbar_container"]}>
             <div className={styles["navbar_content"]}>
-                <p>Harry Porter</p>
+                <p>{loggedInUser.name}</p>
 
                 <div
                     ref={userImageRef}
@@ -77,8 +89,8 @@ export default function Navbar() {
                                 alt="user"
                             />
                         </div>
-                        <h3>Harry Porter</h3>
-                        <p className={styles["user_email"]}>harry@gmail.com</p>
+                        <h3>{loggedInUser.name}</h3>
+                        <p className={styles["user_email"]}>{loggedInUser.email}</p>
                         <div className={styles["profile_menu"]}>
                             <ul>
                                 <Link
@@ -145,7 +157,7 @@ export default function Navbar() {
                                 </Link>
                             </ul>
                             <ul>
-                                <div className={styles["profile_menu_link"]}>
+                                <div onClick={logoutHandler} className={styles["profile_menu_link"]}>
                                     <Image
                                         src="/images/logout.png"
                                         width={20}

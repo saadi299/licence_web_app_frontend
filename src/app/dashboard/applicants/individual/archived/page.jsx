@@ -3,329 +3,464 @@ import MUIDataTable from "mui-datatables";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import styles from "./page.module.css";
 import { useEffect, useState, useRef } from "react";
-import usersData from "../../../../../../public/data/usersData.json";
+// import usersData from "../../../../../../public/data/usersData.json";
 // import Image from "next/image";
 import DeleteIcon from "@mui/icons-material/Delete";
 import InfoIcon from "@mui/icons-material/Info";
+import IndeterminateCheckBoxIcon from '@mui/icons-material/IndeterminateCheckBox';
 import AttachEmailIcon from "@mui/icons-material/AttachEmail";
 // import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import IsAuth from "../../../../../../utils/isAuth";
+import { axiosInstance } from "@/services/axios";
+import axios from "axios";
+import TokenService from "@/services/tokenService";
+import ApplicantDetailModal from "@/ui/dashboard/applicants/ApplicantDetailModal";
+import { Box, Button, Select, styled } from "@mui/material";
+import Snackbar from "@mui/material/Snackbar";
+import MuiAlert from "@mui/material/Alert";
 
-
+import Alert from "@mui/material/Alert";
 
 const getMuiTheme = () =>
-        createTheme({
-            components: {
-                MUIDataTablePagination: {
-                    styleOverrides: {
-                        root: {
-                            color: "#000",
+  createTheme({
+    components: {
+      MUIDataTablePagination: {
+        styleOverrides: {
+          root: {
+            color: "#000",
 
-                            borderTop: "none",
-                            boxShadow: "none",
-                            textAlign: "center",
-                        },
-                        toolbar: {
-                            width: "100%",
-                            display: "flex",
-                            justifyContent: "flex-start",
-                        },
-                        navContainer: {
-                            justifyContent: "flex-start",
-                        },
-                        active: {
-                            color: "#fff",
-                        },
-                    },
-                },
-            },
-        });
+            borderTop: "none",
+            boxShadow: "none",
+            textAlign: "center",
+          },
+          toolbar: {
+            width: "100%",
+            display: "flex",
+            justifyContent: "flex-start",
+          },
+          navContainer: {
+            justifyContent: "flex-start",
+          },
+          active: {
+            color: "#fff",
+          },
+        },
+      },
+    },
+  });
 
-const ArchivedIndividualApplicantsList = () => {
-    const [tablelData, setTableData] = useState([]);
-    const [data, setData] = useState([]);
-    const [selectedRow, setSelectedRow] = useState(null);
-    const [detailsModalOpen, setDetailsModalOpen] = useState(false);
-    const [showDropdownMonth, setShowDropdownMonth] = useState(false);
-    const [selectedMonth, setSelectedMonth] = useState(null);
-    const dropdownRef = useRef(null);
-    
-    const toggleDropdownMonth = () => {
-        setShowDropdownMonth(!showDropdownMonth);
-    };
+const StyledErrorAlert = styled(Alert)`
+  &.slide-in {
+    animation: slideIn 0.3s ease-in-out;
+  }
 
-    const toggleMonthSelect = (month) => {
-        setSelectedMonth(month);
+  &.slide-out {
+    animation: slideOut 0.3s ease-in-out;
+  }
+`;
+
+const StyledSuccessAlert = styled(Alert)`
+  &.slide-in {
+    animation: slideIn 0.3s ease-in-out;
+  }
+
+  &.slide-out {
+    animation: slideOut 0.3s ease-in-out;
+  }
+`;
+
+const ArchivedApplicantsList = () => {
+  // const [data, setData] = useState([]);
+  const [showSuccessSnackbar, setShowSuccessSnackbar] = useState(false);
+  const [snackbarMessage, setSnackbarMessage] = useState('');
+  const [selectedRowId, setSelectedRowId] = useState(null);
+  const [detailsModalOpen, setDetailsModalOpen] = useState(false);
+  const [showDropdownMonth, setShowDropdownMonth] = useState(false);
+  const [selectedMonth, setSelectedMonth] = useState(null);
+  const dropdownRef = useRef(null);
+  const [updateList, setUpdateList]= useState(false)
+
+  console.log('showSuccessSnackbar', showSuccessSnackbar)
+
+  // API
+  const [localApplicantsData, setLocalApplicantsData] = useState([]);
+  console.log("localApplicantsData", localApplicantsData);
+
+  const toggleDropdownMonth = () => {
+    setShowDropdownMonth(!showDropdownMonth);
+  };
+
+  const toggleMonthSelect = (month) => {
+    setSelectedMonth(month);
+    setShowDropdownMonth(false);
+  };
+
+  useEffect(() => {
+    const closeDropdownMonth = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
         setShowDropdownMonth(false);
+      }
     };
 
-    useEffect(() => {
-        const closeDropdownMonth = (event) => {
-            if (
-                dropdownRef.current &&
-                !dropdownRef.current.contains(event.target)
-            ) {
-                setShowDropdownMonth(false);
-            }
-        };
+    document.addEventListener("mousedown", closeDropdownMonth);
 
-        document.addEventListener("mousedown", closeDropdownMonth);
-
-        return () => {
-            document.removeEventListener("mousedown", closeDropdownMonth);
-        };
-    }, []);
-    const months = [
-        "January",
-        "February",
-        "March",
-        "April",
-        "May",
-        "June",
-        "July",
-        "August",
-        "September",
-        "October",
-        "November",
-        "December",
-    ];
-
-    useEffect(() => {
-        setTableData(usersData.map((user) => ({ ...user })));
-        setData(usersData.map((user) => ({ ...user })));
-    }, []);
-
-    const viewDetailsData = (index) => {
-        setSelectedRow(index);
-        setDetailsModalOpen(true);
+    return () => {
+      document.removeEventListener("mousedown", closeDropdownMonth);
     };
+  }, []);
 
-    const closeDetailsModal = () => {
-        setSelectedRow(null);
-        setDetailsModalOpen(false);
+  const months = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+  ];
+
+  const viewDetailsData = (index) => {
+    setSelectedRowId(index);
+    setDetailsModalOpen(true);
+  };
+
+  const deleteRow = (index) => {
+    console.log("deleteRow", index);
+  };
+
+  const getStatusCellStyle = (status) => {
+    let backgroundColor, fontColor;
+
+    switch (status) {
+      case "archived":
+        backgroundColor = "#D72626";
+        fontColor = "#FFFFFF";
+        break;
+      case "unprocessed":
+        backgroundColor = "#FFC700";
+        fontColor = "#FFFFFF";
+        break;
+      case "unreachable" :
+        backgroundColor = "#7940B2";
+        fontColor = "#FFFFFF";
+        break;
+      case "sent":
+        backgroundColor = "#45AA6D";
+        fontColor = "#FFFFFF";
+        break;
+      default:
+        backgroundColor = "inherit";
+        fontColor = "inherit";
+    }
+
+    return {
+      backgroundColor,
+      color: fontColor,
+      // padding: "5px 10px",
+      borderRadius: "5px",
     };
+  };
 
-    const deleteRow = (index) => {
-        const newData = [...data];
-        newData.splice(index, 1);
-        setData(newData);
-        setSelectedRow(null);
-    };
+  const columns = [
+    {
+      name: "id",
+      label: "ID",
+      options: {
+        display: false,
+      },
+    },
+    {
+      name: "name",
+      label: "Name",
+    },
+    {
+      name: "preferredName",
+      label: "Preferred Name",
+    },
+    {
+      name: "licence",
+      label: "Licence",
+    },
+    {
+      name: "status",
+      label: "Status",
 
-    const getStatusCellStyle = (status) => {
-        let backgroundColor, fontColor;
+      options: {
+        customBodyRender: (value) => {
+          return <div style={getStatusCellStyle(value)}>{value}</div>;
+        },
+      },
+    },
+    {
+      name: "sentCount",
+      label: "Count",
+    },
+    {
+      name: "street",
+      label: "Address",
+    },
+    {
+      name: "suburb",
+      label: "Suburb",
+    },
+    {
+      name: "city",
+      label: "City",
+    },
+    {
+      name: "postCode",
+      label: "Post Code",
+    },
+    {
+      name: "date_first_listed_on_website",
+      label: "Date First Listed on",
+    },
 
-        switch (status) {
-            case "Archived":
-                backgroundColor = "#FFDDDD";
-                fontColor = "#AA4545";
-                break;
-            case "Unprocessed":
-                backgroundColor = "#F2ECFF";
-                fontColor = "#8A45AA";
-                break;
-            case "Send 1":
-                backgroundColor = "#E8FFEE";
-                fontColor = "#45AA6D";
-                break;
-            case "Send 2":
-                backgroundColor = "#B8FFCC";
-                fontColor = "#45AA6D";
-                break;
-            default:
-                backgroundColor = "inherit";
-                fontColor = "inherit";
-        }
+    {
+      name: "action",
+      label: "Action",
 
-        return {
-            backgroundColor,
-            color: fontColor,
-            // padding: "5px 10px",
-            borderRadius: "5px",
-        };
-    };
+      options: {
+        customBodyRender: (value, tableMeta) => {
+          return (
+            <div className={styles["action_icon"]}>
+              <InfoIcon
+                onClick={() => viewDetailsData(tableMeta.rowData[0])}
+                style={{ color: "#197E94", cursor: "pointer" }}
+              />
 
-    const columns = [
-        {
-            name: "name",
-            label: "Name",
+              <DeleteIcon
+                onClick={() => deleteRow(tableMeta.rowData[0])}
+                style={{ color: "#FF3C5F", cursor: "pointer" }}
+              />
+            </div>
+          );
         },
-        {
-            name: "preferredName",
-            label: "Preferred Name",
-        },
-        {
-            name: "licence",
-            label: "Licence",
-        },
-        {
-            name: "status",
-            label: "Status",
+      },
+    },
+  ];
+  const CustomToolbar = () => (
+    <>
+      <button
+        className={styles["dropdown_month"]}
+        onClick={toggleDropdownMonth}
+      >
+        <p>{selectedMonth ? selectedMonth : "Monthly"}</p>
 
-            options: {
-                customBodyRender: (value) => {
-                    return <div style={getStatusCellStyle(value)}>{value}</div>;
-                },
-            },
-        },
-        {
-            name: "street",
-            label: "Address",
-        },
-        {
-            name: "suburb",
-            label: "Suburb",
-        },
-        {
-            name: "city",
-            label: "City",
-        },
-        {
-            name: "postCode",
-            label: "Post Code",
-        },
-        {
-            name: "date_first_listed_on_website",
-            label: "Date First Listed on",
-        },
-
-        {
-            name: "action",
-            label: "Action",
-            options: {
-                customBodyRender: (value, tableMeta) => {
-                    return (
-                        <div className={styles["action_icon"]}>
-                            <InfoIcon
-                                onClick={() =>
-                                    viewDetailsData(tableMeta.rowIndex)
-                                }
-                                style={{ color: "#9B45BD", cursor: "pointer" }}
-                            />
-
-                            <DeleteIcon
-                                onClick={() => deleteRow(tableMeta.rowIndex)}
-                                style={{ color: "#C35F4F", cursor: "pointer" }}
-                            />
-                        </div>
-                    );
-                },
-            },
-        },
-    ];
-    const CustomToolbar = () => (
-        <>
-            <button
-                className={styles["dropdown_month"]}
-                onClick={toggleDropdownMonth}
+        {showDropdownMonth ? (
+          <KeyboardArrowUpIcon />
+        ) : (
+          <KeyboardArrowDownIcon />
+        )}
+      </button>
+      {showDropdownMonth && (
+        <div
+          ref={dropdownRef}
+          className={styles["dropdown_month_select_section"]}
+        >
+          {months.map((month, index) => (
+            <div
+              key={index}
+              className={styles["dropdown_item"]}
+              onClick={() => toggleMonthSelect(month)}
             >
-                <p>{selectedMonth ? selectedMonth : "Monthly"}</p>
+              {month}
+            </div>
+          ))}
+        </div>
+      )}
+    </>
+  );
 
-                {showDropdownMonth ? (
-                    <KeyboardArrowUpIcon />
-                ) : (
-                    <KeyboardArrowDownIcon />
-                )}
-            </button>
-            {showDropdownMonth && (
-                <div
-                    ref={dropdownRef}
-                    className={styles["dropdown_month_select_section"]}
-                >
-                    {months.map((month, index) => (
-                        <div
-                            key={index}
-                            className={styles["dropdown_item"]}
-                            onClick={() => toggleMonthSelect(month)}
-                        >
-                            {month}
-                        </div>
-                    ))}
-                </div>
-            )}
-        </>
-    );
+  // Action Handler
 
-    const options = {
-        filterType: "checkbox",
-        download: true,
-        print: true,
-        search: true,
-        pagination: true,
-        viewColumns: true,
-        customToolbar: () => <CustomToolbar />,
-        customToolbarSelect: (selectedRows, displayData, setSelectedRows) => {
-            return (
-                <div className={styles["gift_selection"]}>
-                    <DeleteIcon
-                        style={{ color: "#C35F4F", cursor: "pointer" }}
-                        onClick={() => {
-                            const selectedIndexes = Object.keys(
-                                selectedRows.data
-                            );
-                            deleteRow(selectedIndexes[0]);
-                            setSelectedRows([]);
-                            const selectedIds = selectedRows.data.map((row) =>
-                                parseInt(data[row.index].id)
-                            );
-                            console.log(
-                                "delete ids=" +
-                                    "[" +
-                                    selectedIds.join(",") +
-                                    "]"
-                            );
-                            window.alert(
-                                "Delete ids=[" + selectedIds.join(",") + "]"
-                            );
-                        }}
-                    />
+  const handleArchivedMultipleCheckedIds = async (
+    selectedIds,
+    setSelectedRows
+  ) => {
+    // Perform email sending logic using selectedIds
+    console.log("Sending emails to IDs:", selectedIds);
+    try {
+      const response = await axiosInstance.post(
+        "/licence-applicants/individual/mark-archived/",
+        { applicantIds: selectedIds }
+      );
+      console.log("response", response);
+      if (response && response.status === 201) {
+        setSnackbarMessage('Archived successful!')
+        setShowSuccessSnackbar(true);
+        setUpdateList(()=>!updateList)
+      }
+    } catch (error) {
+      console.error("An error occured", error.message);
+    }
+  };
 
-                    <AttachEmailIcon
-                        style={{ color: "#004F6E", cursor: "pointer" }}
-                        onClick={() => {
-                            const selectedIds = selectedRows.data.map((row) =>
-                                parseInt(data[row.index].id)
-                            );
-                            setSelectedRows([]);
-                            console.log(
-                                "gift ids=" + "[" + selectedIds.join(",") + "]"
-                            );
-                            window.alert(
-                                "Gift sent to ids=[" +
-                                    selectedIds.join(",") +
-                                    "]"
-                            );
-                        }}
-                    />
-                </div>
-            );
-        },
-    };
+  const handleLetterSendMultipleCheckedIds = async (
+    selectedIds,
+    setSelectedRows
+  ) => {
+    // Perform email sending logic using selectedIds
+    console.log("Sending emails to IDs:", selectedIds);
+    try {
+      const response = await axiosInstance.post(
+        "/licence-applicants/individual/letter/send/",
+        { applicantIds: selectedIds }
+      );
+      console.log("response", response);
+      if (response && response.status === 201) {
+        setSnackbarMessage('Letter send successful!')
+        setShowSuccessSnackbar(true);
+        setUpdateList(()=>!updateList)
+      }
+    } catch (error) {
+      console.error("An error occured", error.message);
+    }
+  };
 
-    return (
-        <div className={styles["table"]}>
-            <div className={styles["main_table"]}>
-                <ThemeProvider theme={getMuiTheme()}>
-                    <MUIDataTable
-                        data={data.map((item) => [
-                            item.name,
-                            item.preferredName,
-                            item.licence,
-                            item.status,
-                            item.street,
-                            item.suburb,
-                            item.city,
-                            item.postCode,
-                            item.date_first_listed_on_website,
-                            item.action,
-                        ])}
-                        columns={columns}
-                        options={options}
-                        className={styles["custom_table"]}
-                    />
-                    {/* <div
+  const options = {
+    filterType: "checkbox",
+    download: true,
+    print: true,
+    search: true,
+    pagination: true,
+    viewColumns: true,
+    // customToolbar: () => <CustomToolbar />,
+    customToolbarSelect: (selectedRows, displayData, setSelectedRows) => {
+      const selectedIds = selectedRows.data.map(
+        (row) => parseInt(displayData[row.index].data[0]) // Assuming ID is in the first column
+      );
+
+      return (
+        <div className={styles["gift_selection"]}>
+          <IndeterminateCheckBoxIcon
+            style={{ color: "crimson", cursor: "pointer" }}
+            onClick={() =>
+              handleArchivedMultipleCheckedIds(selectedIds, setSelectedRows)
+            }
+          />
+
+          <AttachEmailIcon
+            style={{ color: "#004F6E", cursor: "pointer" }}
+            onClick={() =>
+              handleLetterSendMultipleCheckedIds(selectedIds, setSelectedRows)
+            }
+          />
+        </div>
+      );
+    },
+  };
+
+  // API Calling
+
+  // async function fetchApplicants(){
+  //     try{
+  //         const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+  //         const apiUrl = `${baseUrl}/licence-applicants/individual/all/`;
+  //         const accessToken = TokenService.getAccessToken()
+  //         const headers = {
+  //             'Authorization' : `Bearer ${accessToken}`
+  //         }
+  //         console.log('accessToken', accessToken)
+  //         const response = await axios.get(apiUrl, {headers})
+  //         console.log('RResponse',response)
+  //         setLocalApplicantsData(response.data.results)
+  //     }catch(error){
+  //         console.error('An error occured', error.message)
+  //     }
+  // }
+
+  async function fetchApplicants() {
+    try {
+      const response = await axiosInstance.get(
+        "/licence-applicants/individual/all/?status=archived"
+      );
+      setLocalApplicantsData(response.data.results);
+    } catch (error) {
+      console.error("An error occured", error.message);
+    }
+  }
+
+  // Execute the function to fetch user
+  useEffect(() => {
+    console.log("Use effect called");
+    fetchApplicants();
+  }, [updateList]);
+
+  const muiApplicantListData = localApplicantsData.map((applicant, index) => ({
+    serialNumber: index + 1, // Auto-incremented serial number
+    id: applicant.id,
+    name: applicant.name,
+    preferredName: applicant.preferred_name,
+    licence: applicant.licence_class,
+    status: applicant.status,
+    sentCount: applicant.letter_sent_count,
+    street: applicant.street,
+    suburb: applicant.suburb,
+    city: applicant.city,
+    postCode: applicant.postal_code,
+    date_first_listed_on_website: applicant.date_first_listed_on_website,
+  }));
+
+  /// Removed
+
+  const handleSuccessSnackbarClose = () => {
+    setShowSuccessSnackbar(false);
+  };
+
+  return (
+    <>
+      <Snackbar
+        open={showSuccessSnackbar}
+        autoHideDuration={3000}
+        onClose={handleSuccessSnackbarClose}
+        style={{
+          position: "fixed",
+          zIndex: 9999,
+          bottom: 20,
+          left: "50%",
+          transform: "translateX(-50%)",
+          width: "fit-content", // Adjust width as needed
+        }}
+      >
+        <MuiAlert
+          elevation={6}
+          variant="filled"
+          onClose={handleSuccessSnackbarClose}
+          severity="success"
+        >
+          {snackbarMessage}
+        </MuiAlert>
+      </Snackbar>
+      <div className={styles["table"]}>
+        <div className={styles["main_table"]}>
+          <ThemeProvider theme={getMuiTheme()}>
+            <MUIDataTable
+              data={muiApplicantListData}
+              // data={data.map((item) => [
+              //     item.name,
+              //     item.preferredName,
+              //     item.licence,
+              //     item.status,
+              //     item.street,
+              //     item.suburb,
+              //     item.city,
+              //     item.postCode,
+              //     item.date_first_listed_on_website,
+              //     item.action,
+              // ])}
+              columns={columns}
+              options={options}
+              className={styles["custom_table"]}
+            />
+            {/* <div
                         style={{
                             width: "100%",
                             height: "100%",
@@ -337,7 +472,17 @@ const ArchivedIndividualApplicantsList = () => {
                         Individual Page
                     </div> */}
 
-                    {detailsModalOpen && (
+            {detailsModalOpen && (
+              <ApplicantDetailModal
+                selectedRowId={selectedRowId}
+                setDetailsModalOpen={setDetailsModalOpen}
+                // setSelectedRowId={setSelectedRowId}
+              />
+            )}
+
+            {/* SNACKBAR */}
+
+            {/* {detailsModalOpen && (
                         <div
                             className={styles["custom_modal_container"]}
                             onClick={closeDetailsModal}
@@ -354,7 +499,7 @@ const ArchivedIndividualApplicantsList = () => {
                                     </p>
                                 </div>
                                 <div className={styles["modal_content"]}>
-                                    {selectedRow !== null && (
+                                    {selectedRowId !== null && (
                                         <div>
                                             <div
                                                 className={
@@ -364,14 +509,14 @@ const ArchivedIndividualApplicantsList = () => {
                                                 }
                                             >
                                                 <p>
-                                                    {data[selectedRow].licence}
+                                                    licence class
                                                 </p>
                                                 <p>
-                                                    {data[selectedRow].status}
+                                                    pending
                                                 </p>
                                             </div>
                                             <h3 className={styles["user_name"]}>
-                                                {data[selectedRow].name}
+                                                arkan
                                             </h3>
                                             <div
                                                 className={
@@ -379,11 +524,11 @@ const ArchivedIndividualApplicantsList = () => {
                                                 }
                                             >
                                                 <p>
-                                                    {data[selectedRow].street}
+                                                   road 15
                                                 </p>
                                                 <p>
-                                                    {data[selectedRow].suburb},
-                                                    {data[selectedRow].city}
+                                                    nikunja,
+                                                    dhaka
                                                 </p>
                                             </div>
                                             <div
@@ -401,10 +546,7 @@ const ArchivedIndividualApplicantsList = () => {
                                                 >
                                                     <p>Date First Listed on:</p>
                                                     <p>
-                                                        {
-                                                            data[selectedRow]
-                                                                .date_first_listed_on_website
-                                                        }
+                                                        first listed date : 1-2-2024
                                                     </p>
                                                 </div>
 
@@ -455,11 +597,12 @@ const ArchivedIndividualApplicantsList = () => {
                                 </div>
                             </div>
                         </div>
-                    )}
-                </ThemeProvider>
-            </div>
+                    )} */}
+          </ThemeProvider>
         </div>
-    );
-}
+      </div>
+    </>
+  );
+};
 
-export default IsAuth(ArchivedIndividualApplicantsList)
+export default IsAuth(ArchivedApplicantsList);

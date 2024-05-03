@@ -28,6 +28,15 @@ const isAuthenticated = () => {
     return true; // User is authenticated
 }
 
+const getAuthUserDetail = () => {
+    const userDataString = localStorage.getItem('user');
+    if (userDataString) {
+        const userData = JSON.parse(userDataString);
+        const detail = userData.detail;
+        return detail
+    }
+}
+
 const getAccessToken = () => {
     const userDataString = localStorage.getItem('user');
     if (userDataString) {
@@ -52,12 +61,15 @@ const removeUserFromLocalStorage = () =>{
 
 
 
+
+
 const TokenService = {
     setAuthUserToLocalStorage,
     isAuthenticated,
     getAccessToken,
     getRefreshToken,
-    removeUserFromLocalStorage
+    removeUserFromLocalStorage,
+    getAuthUserDetail,
 };
 
 export default TokenService

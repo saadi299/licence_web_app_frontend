@@ -9,6 +9,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 
 export default function DashboardLayout({ children }) {
+    console.log('children', children)
     const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
     const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
 
@@ -72,7 +73,8 @@ export default function DashboardLayout({ children }) {
                 <div className={styles["table_dashboard_container"]}>
                     <DashbaordStatistics />
                     {children}
-                    <Footer />
+        
+                    {/* <Footer /> */}
                 </div>
             </div>
             <div
