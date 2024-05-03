@@ -17,6 +17,10 @@ import axios from "axios";
 import TokenService from "@/services/tokenService";
 import ApplicantDetailModal from "@/ui/dashboard/applicants/ApplicantDetailModal";
 import { Box, Button, Select, styled } from "@mui/material";
+import Snackbar from "@mui/material/Snackbar";
+import MuiAlert from "@mui/material/Alert";
+
+import Alert from "@mui/material/Alert";
 
 const getMuiTheme = () =>
     createTheme({
@@ -46,8 +50,29 @@ const getMuiTheme = () =>
         },
     });
 
+const StyledErrorAlert = styled(Alert)`
+    &.slide-in {
+        animation: slideIn 0.3s ease-in-out;
+    }
+
+    &.slide-out {
+        animation: slideOut 0.3s ease-in-out;
+    }
+`;
+
+const StyledSuccessAlert = styled(Alert)`
+    &.slide-in {
+        animation: slideIn 0.3s ease-in-out;
+    }
+
+    &.slide-out {
+        animation: slideOut 0.3s ease-in-out;
+    }
+`;
+
 const AllIndividualApplicantsList = () => {
     // const [data, setData] = useState([]);
+    const [showSuccessSnackbar, setShowSuccessSnackbar] = useState(false);
     const [selectedRowId, setSelectedRowId] = useState(null);
     const [detailsModalOpen, setDetailsModalOpen] = useState(false);
     const [showDropdownMonth, setShowDropdownMonth] = useState(false);
@@ -99,16 +124,13 @@ const AllIndividualApplicantsList = () => {
         "December",
     ];
 
-  
     const viewDetailsData = (index) => {
         setSelectedRowId(index);
         setDetailsModalOpen(true);
     };
 
-   
     const deleteRow = (index) => {
-        console.log('deleteRow', index)
-       
+        console.log("deleteRow", index);
     };
 
     const getStatusCellStyle = (status) => {
@@ -175,8 +197,8 @@ const AllIndividualApplicantsList = () => {
             },
         },
         {
-            name:"sentCount",
-            label: "Count"
+            name: "sentCount",
+            label: "Count",
         },
         {
             name: "street",
@@ -202,7 +224,7 @@ const AllIndividualApplicantsList = () => {
         {
             name: "action",
             label: "Action",
-            
+
             options: {
                 customBodyRender: (value, tableMeta) => {
                     return (
@@ -263,12 +285,26 @@ const AllIndividualApplicantsList = () => {
         // Perform deletion logic using selectedIds
         console.log("Selected IDs to delete:", selectedIds);
     };
-    
-    const handleEmailMultipleCheckedIds = (selectedIds, setSelectedRows) => {
+
+    const handleLetterSendMultipleCheckedIds = async (
+        selectedIds,
+        setSelectedRows
+    ) => {
         // Perform email sending logic using selectedIds
         console.log("Sending emails to IDs:", selectedIds);
+        try {
+            const response = await axiosInstance.post(
+                "/licence-applicants/individual/letter/send/",
+                { applicantIds: selectedIds }
+            );
+            console.log("response", response);
+            if (response && response.status === 200) {
+                setShowSuccessSnackbar(true);
+            }
+        } catch (error) {
+            console.error("An error occured", error.message);
+        }
     };
-  
 
     const options = {
         filterType: "checkbox",
@@ -277,21 +313,32 @@ const AllIndividualApplicantsList = () => {
         search: true,
         pagination: true,
         viewColumns: true,
+        // customToolbar: () => <CustomToolbar />,
         customToolbarSelect: (selectedRows, displayData, setSelectedRows) => {
-            const selectedIds = selectedRows.data.map((row) =>
-                parseInt(displayData[row.index].data[0]) // Assuming ID is in the first column
+            const selectedIds = selectedRows.data.map(
+                (row) => parseInt(displayData[row.index].data[0]) // Assuming ID is in the first column
             );
-    
+
             return (
                 <div className={styles["gift_selection"]}>
                     <DeleteIcon
                         style={{ color: "#C35F4F", cursor: "pointer" }}
-                        onClick={() => handleDeleteMultipleCheckedIds(selectedIds, setSelectedRows)}
+                        onClick={() =>
+                            handleDeleteMultipleCheckedIds(
+                                selectedIds,
+                                setSelectedRows
+                            )
+                        }
                     />
-    
+
                     <AttachEmailIcon
                         style={{ color: "#004F6E", cursor: "pointer" }}
-                        onClick={() => handleEmailMultipleCheckedIds(selectedIds, setSelectedRows)}
+                        onClick={() =>
+                            handleLetterSendMultipleCheckedIds(
+                                selectedIds,
+                                setSelectedRows
+                            )
+                        }
                     />
                 </div>
             );
@@ -330,7 +377,7 @@ const AllIndividualApplicantsList = () => {
 
     // Execute the function to fetch user
     useEffect(() => {
-        console.log('Use effect called')
+        console.log("Use effect called");
         fetchApplicants();
     }, []);
 
@@ -352,34 +399,51 @@ const AllIndividualApplicantsList = () => {
         })
     );
 
+    /// Removed
 
-
-    /// Removed 
-    
+    const handleSuccessSnackbarClose = () => {
+        setShowSuccessSnackbar(false);
+    };
 
     return (
-        <div className={styles["table"]}>
-            <div className={styles["main_table"]}>
-                <ThemeProvider theme={getMuiTheme()}>
-                    <MUIDataTable
-                        data={muiApplicantListData}
-                        // data={data.map((item) => [
-                        //     item.name,
-                        //     item.preferredName,
-                        //     item.licence,
-                        //     item.status,
-                        //     item.street,
-                        //     item.suburb,
-                        //     item.city,
-                        //     item.postCode,
-                        //     item.date_first_listed_on_website,
-                        //     item.action,
-                        // ])}
-                        columns={columns}
-                        options={options}
-                        className={styles["custom_table"]}
-                    />
-                    {/* <div
+        <>
+
+<Snackbar
+                open={true}
+                autoHideDuration={3000} // Adjust the duration as needed
+                onClose={handleSuccessSnackbarClose}
+            >
+                <MuiAlert
+                    elevation={6}
+                    variant="filled"
+                    onClose={handleSuccessSnackbarClose}
+                    severity="success"
+                >
+                    Login successful!
+                </MuiAlert>
+            </Snackbar>
+            <div className={styles["table"]}>
+                <div className={styles["main_table"]}>
+                    <ThemeProvider theme={getMuiTheme()}>
+                        <MUIDataTable
+                            data={muiApplicantListData}
+                            // data={data.map((item) => [
+                            //     item.name,
+                            //     item.preferredName,
+                            //     item.licence,
+                            //     item.status,
+                            //     item.street,
+                            //     item.suburb,
+                            //     item.city,
+                            //     item.postCode,
+                            //     item.date_first_listed_on_website,
+                            //     item.action,
+                            // ])}
+                            columns={columns}
+                            options={options}
+                            className={styles["custom_table"]}
+                        />
+                        {/* <div
                         style={{
                             width: "100%",
                             height: "100%",
@@ -391,15 +455,18 @@ const AllIndividualApplicantsList = () => {
                         Individual Page
                     </div> */}
 
-                    {detailsModalOpen && (
-                        <ApplicantDetailModal
-                            selectedRowId={selectedRowId}
-                            setDetailsModalOpen={setDetailsModalOpen}
-                            // setSelectedRowId={setSelectedRowId}
-                        />
-                    )}
+                        {detailsModalOpen && (
+                            <ApplicantDetailModal
+                                selectedRowId={selectedRowId}
+                                setDetailsModalOpen={setDetailsModalOpen}
+                                // setSelectedRowId={setSelectedRowId}
+                            />
+                        )}
 
-                    {/* {detailsModalOpen && (
+                         {/* SNACKBAR */}
+            
+
+                        {/* {detailsModalOpen && (
                         <div
                             className={styles["custom_modal_container"]}
                             onClick={closeDetailsModal}
@@ -515,9 +582,12 @@ const AllIndividualApplicantsList = () => {
                             </div>
                         </div>
                     )} */}
-                </ThemeProvider>
+                    </ThemeProvider>
+                </div>
             </div>
-        </div>
+
+           
+        </>
     );
 };
 
