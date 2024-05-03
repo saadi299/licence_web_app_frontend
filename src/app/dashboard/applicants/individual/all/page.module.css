@@ -89,13 +89,15 @@ table .main_table > div > div:nth-child(1) > div {
 
 .custom_table table thead tr {
   height: 44px;
+  
 }
 .custom_table table thead tr th {
   background-color: #eaeaea;
   font-family: var(--font-poppins);
   font-weight: 700;
-  font-size: 13px;
+  font-size: 10px;
   color: #000;
+
 }
 .custom_table table thead tr th span button {
   font-size: 13px;
@@ -132,7 +134,7 @@ table .main_table > div > div:nth-child(1) > div {
   width: 180px;
 }
 .custom_table tbody td:nth-child(5) {
-  text-align: center;
+  text-align: left;
 }
 .custom_table tbody td:nth-child(5) div > div {
   width: 110px;

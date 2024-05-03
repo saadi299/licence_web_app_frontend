@@ -83,6 +83,7 @@ export default function LoginForm() {
                   message: "",
               });
               setLoading(false);
+              return response;
           } else {
               console.log("Error");
               setError({
@@ -91,7 +92,7 @@ export default function LoginForm() {
               });
           }
     
-          return response;
+          
       } catch (error) {
           console.log("error", error);
           setError({

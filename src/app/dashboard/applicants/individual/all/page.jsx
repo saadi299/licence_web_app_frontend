@@ -16,7 +16,7 @@ import { axiosInstance } from "@/services/axios";
 import axios from "axios";
 import TokenService from "@/services/tokenService";
 import ApplicantDetailModal from "@/ui/dashboard/applicants/ApplicantDetailModal";
-
+import { Box, Button, Select, styled } from "@mui/material";
 
 const getMuiTheme = () =>
     createTheme({
@@ -54,9 +54,9 @@ const AllIndividualApplicantsList = () => {
     const [selectedMonth, setSelectedMonth] = useState(null);
     const dropdownRef = useRef(null);
 
-    // API 
-    const [localApplicantsData, setLocalApplicantsData] = useState([])
-    console.log('localApplicantsData', localApplicantsData)
+    // API
+    const [localApplicantsData, setLocalApplicantsData] = useState([]);
+    console.log("localApplicantsData", localApplicantsData);
 
     const toggleDropdownMonth = () => {
         setShowDropdownMonth(!showDropdownMonth);
@@ -157,9 +157,9 @@ const AllIndividualApplicantsList = () => {
         {
             name: "id",
             label: "ID",
-            options:{
-                display:false,
-            }
+            options: {
+                display: false,
+            },
         },
         {
             name: "name",
@@ -207,6 +207,7 @@ const AllIndividualApplicantsList = () => {
         {
             name: "action",
             label: "Action",
+            
             options: {
                 customBodyRender: (value, tableMeta) => {
                     return (
@@ -261,6 +262,34 @@ const AllIndividualApplicantsList = () => {
         </>
     );
 
+
+
+
+
+    // Action Handler
+
+    const handleDeleteMultipleCheckedIds = (selectedIds, setSelectedRows) => {
+        // Perform deletion logic using selectedIds
+        console.log("Selected IDs to delete:", selectedIds);
+    
+        // Example: Use selectedIds to filter or delete data
+        const updatedData = data.filter((item) => !selectedIds.includes(item.id));
+    
+        // Update the table data and clear selected rows
+        setData(updatedData);
+        setSelectedRows([]);
+    };
+    
+    const handleEmailMultipleCheckedIds = (selectedIds, setSelectedRows) => {
+        // Perform email sending logic using selectedIds
+        console.log("Sending emails to IDs:", selectedIds);
+    
+        // Clear selected rows after action
+        setSelectedRows([]);
+    };
+  
+
+
     const options = {
         filterType: "checkbox",
         download: true,
@@ -268,26 +297,28 @@ const AllIndividualApplicantsList = () => {
         search: true,
         pagination: true,
         viewColumns: true,
-        customToolbar: () => <CustomToolbar />,
-        customToolbarSelect: (selectedRowIds, displayData, setselectedRowIds) => {
+        customToolbarSelect: (selectedRows, displayData, setSelectedRows) => {
+            const selectedIds = selectedRows.data.map((row) =>
+                parseInt(displayData[row.index].data[0]) // Assuming ID is in the first column
+            );
+    
             return (
                 <div className={styles["gift_selection"]}>
                     <DeleteIcon
                         style={{ color: "#C35F4F", cursor: "pointer" }}
-                        onClick={alert('Delete')}
+                        onClick={() => handleDeleteMultipleCheckedIds(selectedIds, setSelectedRows)}
                     />
-
+    
                     <AttachEmailIcon
                         style={{ color: "#004F6E", cursor: "pointer" }}
-                        onClick={alert('send email')}
+                        onClick={() => handleEmailMultipleCheckedIds(selectedIds, setSelectedRows)}
                     />
                 </div>
             );
         },
     };
 
-
-    // API Calling 
+    // API Calling
 
     // async function fetchApplicants(){
     //     try{
@@ -306,42 +337,45 @@ const AllIndividualApplicantsList = () => {
     //     }
     // }
 
-    async function fetchApplicants(){
-        try{
-            const response = await axiosInstance.get('/licence-applicants/individual/all/')
-            setLocalApplicantsData(response.data.results)
-        }catch(error){
-            console.error('An error occured', error.message)
+    async function fetchApplicants() {
+        try {
+            const response = await axiosInstance.get(
+                "/licence-applicants/individual/all/"
+            );
+            setLocalApplicantsData(response.data.results);
+        } catch (error) {
+            console.error("An error occured", error.message);
         }
     }
 
     // Execute the function to fetch user
     useEffect(() => {
         fetchApplicants();
-    }, [])
+    }, []);
 
-
-    const muiApplicantListData = localApplicantsData.map((applicant, index) => ({
-        serialNumber: index + 1, // Auto-incremented serial number
-        id: applicant.id,
-        name: applicant.name,
-        preferredName: applicant.preferred_name,
-        licence: applicant.licence_class,
-        status: applicant.status,
-        street: applicant.street,
-        suburb: applicant.suburb,
-        city: applicant.city,
-        postCode: applicant.postal_code,
-        date_first_listed_on_website: applicant.date_first_listed_on_website,
-      }));
-
+    const muiApplicantListData = localApplicantsData.map(
+        (applicant, index) => ({
+            serialNumber: index + 1, // Auto-incremented serial number
+            id: applicant.id,
+            name: applicant.name,
+            preferredName: applicant.preferred_name,
+            licence: applicant.licence_class,
+            status: applicant.status,
+            street: applicant.street,
+            suburb: applicant.suburb,
+            city: applicant.city,
+            postCode: applicant.postal_code,
+            date_first_listed_on_website:
+                applicant.date_first_listed_on_website,
+        })
+    );
 
     return (
         <div className={styles["table"]}>
             <div className={styles["main_table"]}>
                 <ThemeProvider theme={getMuiTheme()}>
                     <MUIDataTable
-                        data = {muiApplicantListData}
+                        data={muiApplicantListData}
                         // data={data.map((item) => [
                         //     item.name,
                         //     item.preferredName,
@@ -370,7 +404,13 @@ const AllIndividualApplicantsList = () => {
                         Individual Page
                     </div> */}
 
-                    {detailsModalOpen && <ApplicantDetailModal selectedRowId={selectedRowId} setDetailsModalOpen={setDetailsModalOpen} setSelectedRowId={setSelectedRowId}/>}
+                    {detailsModalOpen && (
+                        <ApplicantDetailModal
+                            selectedRowId={selectedRowId}
+                            setDetailsModalOpen={setDetailsModalOpen}
+                            // setSelectedRowId={setSelectedRowId}
+                        />
+                    )}
 
                     {/* {detailsModalOpen && (
                         <div
