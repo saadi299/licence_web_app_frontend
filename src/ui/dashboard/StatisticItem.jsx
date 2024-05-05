@@ -10,8 +10,8 @@ const StatisticItem = ({ iconSrc, label, value, href }) => {
                 <div className={styles["logo_div"]}>
                     <Image
                         src={iconSrc}
-                        width={32}
-                        height={32}
+                        width={19}
+                        height={19}
                         style={{
                             objectFit: "contain",
                         }}
@@ -27,8 +27,8 @@ const StatisticItem = ({ iconSrc, label, value, href }) => {
                 <Link href={href}>
                     <Image
                         src="/images/Arrow2.png"
-                        width={12}
-                        height={12}
+                        width={7}
+                        height={7}
                         alt="icon"
                     />
                 </Link>

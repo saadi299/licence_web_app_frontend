@@ -30,6 +30,12 @@ const DashbaordStatistics = () => {
                     value="23,089"
                     href="/categories"
                 />
+                <StatisticItem
+                    iconSrc="/images/Unreachable.png"
+                    label="Unreachable"
+                    value="21,089"
+                    href="/categories"
+                />
             </div>
         </div>
     );

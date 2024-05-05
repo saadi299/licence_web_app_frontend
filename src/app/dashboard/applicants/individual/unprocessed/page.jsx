@@ -22,6 +22,8 @@ import Snackbar from "@mui/material/Snackbar";
 import MuiAlert from "@mui/material/Alert";
 
 import Alert from "@mui/material/Alert";
+import DeleteModal from "@/ui/dashboard/applicants/DeleteModal";
+
 
 const getMuiTheme = () =>
   createTheme({
@@ -71,18 +73,26 @@ const StyledSuccessAlert = styled(Alert)`
   }
 `;
 
-const UnprocessedApplicantsList = () => {
+const AllIndividualApplicantsList = () => {
   // const [data, setData] = useState([]);
   const [showSuccessSnackbar, setShowSuccessSnackbar] = useState(false);
   const [snackbarMessage, setSnackbarMessage] = useState('');
   const [selectedRowId, setSelectedRowId] = useState(null);
   const [detailsModalOpen, setDetailsModalOpen] = useState(false);
+
   const [showDropdownMonth, setShowDropdownMonth] = useState(false);
   const [selectedMonth, setSelectedMonth] = useState(null);
   const dropdownRef = useRef(null);
   const [updateList, setUpdateList]= useState(false)
+  const [deleteModalOpen, setDeleteModalOpen] = useState(false);
 
   console.log('showSuccessSnackbar', showSuccessSnackbar)
+  const openDeleteModal = () => {
+    setDeleteModalOpen(true);
+  };
+  const closeDeleteModal = () => {
+    setDeleteModalOpen(false);
+  };
 
   // API
   const [localApplicantsData, setLocalApplicantsData] = useState([]);
@@ -130,6 +140,7 @@ const UnprocessedApplicantsList = () => {
     setSelectedRowId(index);
     setDetailsModalOpen(true);
   };
+  
 
   const deleteRow = (index) => {
     console.log("deleteRow", index);
@@ -140,20 +151,20 @@ const UnprocessedApplicantsList = () => {
 
     switch (status) {
       case "archived":
-        backgroundColor = "#D72626";
-        fontColor = "#FFFFFF";
+        backgroundColor = "#FFDDDC";
+        fontColor = "#AB4445";
         break;
       case "unprocessed":
-        backgroundColor = "#004f6ec9";
-        fontColor = "#FFFFFF";
+        backgroundColor = "#FAF6E9";
+        fontColor = "#D4A600";
         break;
       case "unreachable" :
-        backgroundColor = "#7940B2";
-        fontColor = "#FFFFFF";
+        backgroundColor = "#F3EBFF";
+        fontColor = "#8945AA";
         break;
       case "sent":
-        backgroundColor = "#45AA6D";
-        fontColor = "#FFFFFF";
+        backgroundColor = "#E8FFEF";
+        fontColor = "#1A9572";
         break;
       default:
         backgroundColor = "inherit";
@@ -163,8 +174,10 @@ const UnprocessedApplicantsList = () => {
     return {
       backgroundColor,
       color: fontColor,
-      // padding: "5px 10px",
+      padding: "5px 10px",
+      width: "120px",
       borderRadius: "5px",
+      textAlign:"center"
     };
   };
 
@@ -180,10 +193,10 @@ const UnprocessedApplicantsList = () => {
       name: "name",
       label: "Name",
     },
-    {
-      name: "preferredName",
-      label: "Preferred Name",
-    },
+    // {
+    //   name: "preferredName",
+    //   label: "Preferred Name",
+    // },
     {
       name: "licence",
       label: "Licence",
@@ -204,7 +217,7 @@ const UnprocessedApplicantsList = () => {
     },
     {
       name: "street",
-      label: "Address",
+      label: "Street",
     },
     {
       name: "suburb",
@@ -220,7 +233,11 @@ const UnprocessedApplicantsList = () => {
     },
     {
       name: "date_first_listed_on_website",
-      label: "Date First Listed on",
+      label: "Listed",
+    },
+    {
+      name: "deadline",
+      label: "Deadline",
     },
 
     {
@@ -236,10 +253,16 @@ const UnprocessedApplicantsList = () => {
                 style={{ color: "#197E94", cursor: "pointer" }}
               />
 
-              <DeleteIcon
+              {/* <DeleteIcon
                 onClick={() => deleteRow(tableMeta.rowData[0])}
                 style={{ color: "#FF3C5F", cursor: "pointer" }}
+              /> */}
+               <DeleteIcon
+                onClick={openDeleteModal}
+             
+                style={{ color: "#FF3C5F", cursor: "pointer" }}
               />
+              
             </div>
           );
         },
@@ -332,7 +355,7 @@ const UnprocessedApplicantsList = () => {
     search: true,
     pagination: true,
     viewColumns: true,
-    // customToolbar: () => <CustomToolbar />,
+    customToolbar: () => <CustomToolbar />,
     customToolbarSelect: (selectedRows, displayData, setSelectedRows) => {
       const selectedIds = selectedRows.data.map(
         (row) => parseInt(displayData[row.index].data[0]) // Assuming ID is in the first column
@@ -380,7 +403,7 @@ const UnprocessedApplicantsList = () => {
   async function fetchApplicants() {
     try {
       const response = await axiosInstance.get(
-        "/licence-applicants/individual/all/?status=unprocessed"
+        "/licence-applicants/individual/all/"
       );
       setLocalApplicantsData(response.data.results);
     } catch (error) {
@@ -398,7 +421,7 @@ const UnprocessedApplicantsList = () => {
     serialNumber: index + 1, // Auto-incremented serial number
     id: applicant.id,
     name: applicant.name,
-    preferredName: applicant.preferred_name,
+    // preferredName: applicant.preferred_name,
     licence: applicant.licence_class,
     status: applicant.status,
     sentCount: applicant.letter_sent_count,
@@ -407,6 +430,7 @@ const UnprocessedApplicantsList = () => {
     city: applicant.city,
     postCode: applicant.postal_code,
     date_first_listed_on_website: applicant.date_first_listed_on_website,
+   
   }));
 
   /// Removed
@@ -479,6 +503,19 @@ const UnprocessedApplicantsList = () => {
                 // setSelectedRowId={setSelectedRowId}
               />
             )}
+{deleteModalOpen && (
+        // <div className={styles["delete_modal_container"]}>
+        //   <div className={styles["delete_modal_content"]}>
+        //     <h2>Confirm Deletion</h2>
+        //     <p>Are you sure you want to delete?</p>
+     
+        //     <button onClick={() => deleteRow(tableMeta.rowIndex)}>Delete</button>
+        //     <button onClick={closeDeleteModal}>Cancel</button>
+        //   </div>
+        // </div>
+        <DeleteModal selectedRowId={selectedRowId} setDeleteModalOpen={setDeleteModalOpen}/>
+      )}
+
 
             {/* SNACKBAR */}
 
@@ -605,4 +642,4 @@ const UnprocessedApplicantsList = () => {
   );
 };
 
-export default IsAuth(UnprocessedApplicantsList);
+export default IsAuth(AllIndividualApplicantsList);

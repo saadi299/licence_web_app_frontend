@@ -6,7 +6,8 @@
   position: relative;
   overflow-y: scroll;
   scrollbar-width: thin;
-  scrollbar-color: #fff #f0f0f0;
+ 
+  scrollbar-color: rgb(182, 181, 181) #f0f0f0;
 }
 .layout_container::-webkit-scrollbar-track {
   background: #f0f0f0;
