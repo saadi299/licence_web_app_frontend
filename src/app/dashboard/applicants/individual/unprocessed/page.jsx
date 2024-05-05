@@ -403,7 +403,7 @@ const AllIndividualApplicantsList = () => {
   async function fetchApplicants() {
     try {
       const response = await axiosInstance.get(
-        "/licence-applicants/individual/all/"
+        "/licence-applicants/individual/all/?status=unprocessed"
       );
       setLocalApplicantsData(response.data.results);
     } catch (error) {
