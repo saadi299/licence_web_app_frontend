@@ -98,6 +98,11 @@ const SideNav = ({ toggleSidebar }) => {
                 Archived
               </Link>
             </li>
+            <li>
+              <Link href="/dashboard/applicants/individual/history">
+                History
+              </Link>
+            </li>
           </div>
         )}
       </ul>

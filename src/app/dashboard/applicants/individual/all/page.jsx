@@ -7,7 +7,7 @@ import { useEffect, useState, useRef } from "react";
 // import Image from "next/image";
 import DeleteIcon from "@mui/icons-material/Delete";
 import InfoIcon from "@mui/icons-material/Info";
-import IndeterminateCheckBoxIcon from '@mui/icons-material/IndeterminateCheckBox';
+import IndeterminateCheckBoxIcon from "@mui/icons-material/IndeterminateCheckBox";
 import AttachEmailIcon from "@mui/icons-material/AttachEmail";
 // import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
@@ -23,7 +23,6 @@ import MuiAlert from "@mui/material/Alert";
 
 import Alert from "@mui/material/Alert";
 import DeleteModal from "@/ui/dashboard/applicants/DeleteModal";
-
 
 const getMuiTheme = () =>
   createTheme({
@@ -76,20 +75,18 @@ const StyledSuccessAlert = styled(Alert)`
 const AllIndividualApplicantsList = () => {
   // const [data, setData] = useState([]);
   const [showSuccessSnackbar, setShowSuccessSnackbar] = useState(false);
-  const [snackbarMessage, setSnackbarMessage] = useState('');
+  const [snackbarMessage, setSnackbarMessage] = useState("");
   const [selectedRowId, setSelectedRowId] = useState(null);
   const [detailsModalOpen, setDetailsModalOpen] = useState(false);
 
   const [showDropdownMonth, setShowDropdownMonth] = useState(false);
   const [selectedMonth, setSelectedMonth] = useState(null);
   const dropdownRef = useRef(null);
-  const [updateList, setUpdateList]= useState(false)
+  const [updateList, setUpdateList] = useState(false);
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
 
-  console.log('showSuccessSnackbar', showSuccessSnackbar)
-  const openDeleteModal = () => {
-    setDeleteModalOpen(true);
-  };
+  console.log("showSuccessSnackbar", showSuccessSnackbar);
+
   const closeDeleteModal = () => {
     setDeleteModalOpen(false);
   };
@@ -140,10 +137,10 @@ const AllIndividualApplicantsList = () => {
     setSelectedRowId(index);
     setDetailsModalOpen(true);
   };
-  
 
-  const deleteRow = (index) => {
-    console.log("deleteRow", index);
+  const deleteRowHandler = (index) => {
+    setSelectedRowId(index);
+    setDeleteModalOpen(true);
   };
 
   const getStatusCellStyle = (status) => {
@@ -158,7 +155,7 @@ const AllIndividualApplicantsList = () => {
         backgroundColor = "#FAF6E9";
         fontColor = "#D4A600";
         break;
-      case "unreachable" :
+      case "unreachable":
         backgroundColor = "#F3EBFF";
         fontColor = "#8945AA";
         break;
@@ -177,7 +174,7 @@ const AllIndividualApplicantsList = () => {
       padding: "5px 10px",
       width: "120px",
       borderRadius: "5px",
-      textAlign:"center"
+      textAlign: "center",
     };
   };
 
@@ -257,12 +254,11 @@ const AllIndividualApplicantsList = () => {
                 onClick={() => deleteRow(tableMeta.rowData[0])}
                 style={{ color: "#FF3C5F", cursor: "pointer" }}
               /> */}
-               <DeleteIcon
-                onClick={openDeleteModal}
-             
+              <DeleteIcon
+                // onClick={openDeleteModal}
+                onClick={() => deleteRowHandler(tableMeta.rowData[0])}
                 style={{ color: "#FF3C5F", cursor: "pointer" }}
               />
-              
             </div>
           );
         },
@@ -317,9 +313,9 @@ const AllIndividualApplicantsList = () => {
       );
       console.log("response", response);
       if (response && response.status === 201) {
-        setSnackbarMessage('Archived successful!')
+        setSnackbarMessage("Archived successful!");
         setShowSuccessSnackbar(true);
-        setUpdateList(()=>!updateList)
+        setUpdateList(() => !updateList);
       }
     } catch (error) {
       console.error("An error occured", error.message);
@@ -339,9 +335,9 @@ const AllIndividualApplicantsList = () => {
       );
       console.log("response", response);
       if (response && response.status === 201) {
-        setSnackbarMessage('Letter send successful!')
+        setSnackbarMessage("Letter send successful!");
         setShowSuccessSnackbar(true);
-        setUpdateList(()=>!updateList)
+        setUpdateList(() => !updateList);
       }
     } catch (error) {
       console.error("An error occured", error.message);
@@ -430,7 +426,6 @@ const AllIndividualApplicantsList = () => {
     city: applicant.city,
     postCode: applicant.postal_code,
     date_first_listed_on_website: applicant.date_first_listed_on_website,
-   
   }));
 
   /// Removed
@@ -503,19 +498,25 @@ const AllIndividualApplicantsList = () => {
                 // setSelectedRowId={setSelectedRowId}
               />
             )}
-{deleteModalOpen && (
-        // <div className={styles["delete_modal_container"]}>
-        //   <div className={styles["delete_modal_content"]}>
-        //     <h2>Confirm Deletion</h2>
-        //     <p>Are you sure you want to delete?</p>
-     
-        //     <button onClick={() => deleteRow(tableMeta.rowIndex)}>Delete</button>
-        //     <button onClick={closeDeleteModal}>Cancel</button>
-        //   </div>
-        // </div>
-        <DeleteModal selectedRowId={selectedRowId} setDeleteModalOpen={setDeleteModalOpen}/>
-      )}
+            {deleteModalOpen && (
+              // <div className={styles["delete_modal_container"]}>
+              //   <div className={styles["delete_modal_content"]}>
+              //     <h2>Confirm Deletion</h2>
+              //     <p>Are you sure you want to delete?</p>
 
+              //     <button onClick={() => deleteRow(tableMeta.rowIndex)}>Delete</button>
+              //     <button onClick={closeDeleteModal}>Cancel</button>
+              //   </div>
+              // </div>
+              <DeleteModal
+                selectedRowId={selectedRowId}
+                setDeleteModalOpen={setDeleteModalOpen}
+                updateList={updateList}
+                setUpdateList={setUpdateList}
+                setSnackbarMessage={setSnackbarMessage}
+                setShowSuccessSnackbar={setShowSuccessSnackbar}
+              />
+            )}
 
             {/* SNACKBAR */}
 

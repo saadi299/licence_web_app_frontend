@@ -1,3 +1,5 @@
+// "/licence-applicants/individual/all/"     =>  "/licence-applicants/individual/all/?status=unreachable"
+
 "use client";
 import MUIDataTable from "mui-datatables";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
