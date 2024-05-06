@@ -5,8 +5,15 @@ import StatisticItem from "./StatisticItem";
 import { axiosInstance } from "@/services/axios";
 import { useContext } from "react";
 import DashboardContext from "@/context/DashBoard/DashboardContext";
+import { Select } from "@mui/material";
 
 const DashbaordStatistics = () => {
+    const [selectedTimeRange, setSelectedTimeRange] = useState("");
+
+  const handleTimeRangeChange = (event) => {
+    setSelectedTimeRange(event.target.value);
+    console.log('handleTimeRangeChange', event.target.value)
+  };
     // Context
     const { updateTrigger, triggerToUpdateDashboard } =useContext(DashboardContext);
     const [localDashboardStatCounts, setLocalDashboardStatCounts] = useState(
@@ -38,7 +45,55 @@ const DashbaordStatistics = () => {
 
     return (
         <div className={styles["statistics_container"]}>
-            <h2> Dashbaord </h2>
+      <div className={styles["statistics_header"]}>
+        <h2> Dashboard</h2>
+        <Select
+          native
+          value={selectedTimeRange}
+          onChange={handleTimeRangeChange}
+          MenuProps={{
+            anchorOrigin: {
+              vertical: "bottom",
+              horizontal: "left",
+            },
+            transformOrigin: {
+              vertical: "top",
+              horizontal: "left",
+            },
+            getContentAnchorEl: null,
+            PaperProps: {
+              style: {
+                marginTop: "-8px",
+                maxHeight: "200px",
+              },
+            },
+          }}
+          sx={{
+            marginLeft: "16px",
+            minWidth: "120px",
+            border: "1px solid #ced4da",
+            borderRadius: "4px",
+            height: "40px",
+            fontSize: "0.875rem",
+            lineHeight: "1",
+            "&:focus": {
+              borderColor: "#3f51b5",
+              boxShadow: "0 0 0 0.2rem rgba(63,81,181,.25)",
+            },
+          }}
+        >
+          <option value="">Select Day</option>
+          <option value="all">All</option>
+          <option value="today">Today</option>
+          <option value="yesterday">Yesterday</option>
+          <option value="this_week">This Week</option>
+          <option value="last_week">Last Week</option>
+          <option value="this_month">This Month</option>
+          <option value="last_month">Last Month</option>
+          <option value="last_6_months">Last 6 Month</option>
+          <option value="this_year">This Year</option>
+        </Select>
+      </div>
 
 
             <div className={styles["statistics_section"]}>

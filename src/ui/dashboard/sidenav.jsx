@@ -6,16 +6,27 @@ import Image from "next/image";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 
-const SideNav = ({ toggleSidebar }) => {
+const SideNav = ({ closeSidebar }) => {
   const [showListLink, setShowListLink] = useState(false);
+  const [selectedItem, setSelectedItem] = useState(null);
+  const handleItemClick = (item) => {
+    setSelectedItem(item);
+    handleCloseSidebar();
+  };
 
   const toggleListLink = () => {
     setShowListLink(!showListLink);
   };
 
+  const handleCloseSidebar = () => {
+    if (closeSidebar) {
+      closeSidebar();
+    }
+  };
+
   return (
     <div className={styles["navbar_container"]}>
-      <div className={styles["logo"]}>
+      <div className={styles["logo"]} onClick={handleCloseSidebar}>
         <Link href="/">
           <Image
             src="/images/Logoicon.png"
@@ -27,10 +38,10 @@ const SideNav = ({ toggleSidebar }) => {
         </Link>
       </div>
 
-      <ul>
-        <div className={styles["main_menu"]}>
+      <ul className={selectedItem === "dashboard" ? styles.selected : ""}>
+        <div className={styles["main_menu"]} onClick={() => handleItemClick("dashboard")}>
           <Link href="/dashboard">
-            <div className={styles["menu_icon"]}>
+            <div className={styles["menu_icon"]} >
               <Image
                 src="/images/Dashboard.png"
                 width={30}
@@ -43,10 +54,10 @@ const SideNav = ({ toggleSidebar }) => {
           </Link>
         </div>
       </ul>
-      <ul>
-        <div className={styles["main_menu"]}>
+      <ul className={selectedItem === "users" ? styles.selected : ""}>
+        <div className={styles["main_menu"]} onClick={() => handleItemClick("users")}>
           <Link href="/users">
-            <div className={styles["menu_icon"]}>
+            <div className={styles["menu_icon"]} >
               <Image
                 src="/images/Categories.png"
                 width={30}
@@ -59,9 +70,14 @@ const SideNav = ({ toggleSidebar }) => {
           </Link>
         </div>
       </ul>
-      <ul className={styles["list_link"]}>
-        <div onClick={toggleListLink} className={styles["list_menu"]}>
-          <div className={styles["menu_icon"]}>
+  
+     <ul className={`${styles["list_link"]} ${selectedItem === "individual-applicants" ? styles.selected : ""}`}  onClick={() => handleItemClick("individual-applicants")}>
+        <div
+          className={styles["list_menu"]}
+          onClick={toggleListLink}
+         
+        >
+          <div className={styles["menu_icon"]} >
             <Image
               src="/images/List.png"
               width={30}
@@ -76,29 +92,29 @@ const SideNav = ({ toggleSidebar }) => {
           {showListLink ? <KeyboardArrowUpIcon /> : <KeyboardArrowDownIcon />}
         </div>
         {showListLink && (
-          <div className={styles["list_item"]}>
-            <li>
+          <div className={styles["list_item"]} onClick={handleCloseSidebar}>
+            <li >
               <Link href="/dashboard/applicants/individual/all">All</Link>
             </li>
-            <li>
+            <li >
               <Link href="/dashboard/applicants/individual/unprocessed">
                 Unprocessed
               </Link>
             </li>
-            <li>
+            <li >
               <Link href="/dashboard/applicants/individual/sent">Sent</Link>
             </li>
-            <li>
+            <li >
               <Link href="/dashboard/applicants/individual/unreachable">
                 Unreachable
               </Link>
             </li>
-            <li>
+            <li >
               <Link href="/dashboard/applicants/individual/archived">
                 Archived
               </Link>
             </li>
-            <li>
+            <li >
               <Link href="/dashboard/applicants/individual/history">
                 History
               </Link>
@@ -106,10 +122,11 @@ const SideNav = ({ toggleSidebar }) => {
           </div>
         )}
       </ul>
-      <ul>
-        <div className={styles["main_menu"]}>
+ 
+      <ul className={selectedItem === "settings" ? styles.selected : ""}>
+        <div className={styles["main_menu"]} onClick={() => handleItemClick("settings")}>
           <Link href="/settings">
-            <div className={styles["menu_icon"]}>
+            <div className={styles["menu_icon"]} >
               <Image
                 src="/images/Settings.png"
                 width={30}

@@ -143,6 +143,7 @@ const Page = () => {
     "December",
   ];
 
+
   const viewDetailsData = (index) => {
     setSelectedRowId(index);
     setDetailsModalOpen(true);

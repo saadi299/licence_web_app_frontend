@@ -274,8 +274,8 @@
       width: 10%;
     }
     .custom_table tbody td:not(:first-child) {
-      max-width: 100%;
-      width: 100%;
+      /* max-width: 100%; */
+      min-width: 100%;
       text-align: left;
       height: 45px;
       display: inline-flex;
