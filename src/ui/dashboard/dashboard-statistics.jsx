@@ -38,7 +38,7 @@ const DashbaordStatistics = () => {
 
     return (
         <div className={styles["statistics_container"]}>
-            <h2> Dashbaord : {updateTrigger ? "true" : "false"}</h2>
+            <h2> Dashbaord </h2>
 
 
             <div className={styles["statistics_section"]}>

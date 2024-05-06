@@ -111,7 +111,7 @@ const Page = () => {
     };
 
     const toggleMonthSelect = (month) => {
-        console('month', month)
+        console.log('month', month)
         setSelectedMonth(month);
         setShowDropdownMonth(false);
     };
