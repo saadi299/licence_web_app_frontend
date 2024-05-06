@@ -23,6 +23,8 @@ import MuiAlert from "@mui/material/Alert";
 
 import Alert from "@mui/material/Alert";
 import DeleteModal from "@/ui/dashboard/applicants/DeleteModal";
+import { useContext } from "react";
+import DashboardContext from "@/context/DashBoard/DashboardContext";
 
 const getMuiTheme = () =>
   createTheme({
@@ -72,7 +74,15 @@ const StyledSuccessAlert = styled(Alert)`
   }
 `;
 
-const AllIndividualApplicantsList = () => {
+const Page = () => {
+
+  //CONTEXT API
+  const { updateTrigger, triggerToUpdateDashboard } =useContext(DashboardContext);
+
+  console.log('ALL', updateTrigger)
+
+
+
   // const [data, setData] = useState([]);
   const [showSuccessSnackbar, setShowSuccessSnackbar] = useState(false);
   const [snackbarMessage, setSnackbarMessage] = useState("");
@@ -232,10 +242,10 @@ const AllIndividualApplicantsList = () => {
       name: "date_first_listed_on_website",
       label: "Listed",
     },
-    {
-      name: "deadline",
-      label: "Deadline",
-    },
+    // {
+    //   name: "deadline",
+    //   label: "Deadline",
+    // },
 
     {
       name: "action",
@@ -402,6 +412,7 @@ const AllIndividualApplicantsList = () => {
         "/licence-applicants/individual/all/"
       );
       setLocalApplicantsData(response.data.results);
+      triggerToUpdateDashboard()
     } catch (error) {
       console.error("An error occured", error.message);
     }
@@ -643,4 +654,4 @@ const AllIndividualApplicantsList = () => {
   );
 };
 
-export default IsAuth(AllIndividualApplicantsList);
+export default IsAuth(Page);

@@ -8,6 +8,7 @@ import styles from "./layout.module.css";
 import React, { useState } from "react";
 import Image from "next/image";
 
+
 export default function DashboardLayout({ children }) {
     console.log('children', children)
     const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);

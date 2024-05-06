@@ -3,6 +3,7 @@ import { Nunito_Sans, Poppins, Manrope, DM_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/ui/Navbar";
 import Footer from "@/ui/Footer";
+import DashboardState from "@/context/DashBoard/DashboardState";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -43,8 +44,10 @@ export default function RootLayout({ children }) {
                 className={`${inter.className} ${nunito_sans_init.variable} ${poppins_init.variable} ${manrope_init.variable} ${dm_sans_init.variable}`}
             >
                 {/* <Navbar /> */}
+                <DashboardState>
                 {children}
                 {/* <Footer /> */}
+                </DashboardState>
             </body>
         </html>
     );
