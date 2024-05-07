@@ -89,9 +89,7 @@ const Page = () => {
     const [selectedRowId, setSelectedRowId] = useState(null);
     const [detailsModalOpen, setDetailsModalOpen] = useState(false);
 
-    const [showDropdownMonth, setShowDropdownMonth] = useState(false);
-    const [selectedMonth, setSelectedMonth] = useState(null);
-    const dropdownRef = useRef(null);
+    
     const [updateList, setUpdateList] = useState(false);
     const [deleteModalOpen, setDeleteModalOpen] = useState(false);
 
@@ -105,46 +103,15 @@ const Page = () => {
     const [localApplicantsData, setLocalApplicantsData] = useState([]);
     console.log("localApplicantsData", localApplicantsData);
 
-    const toggleDropdownMonth = () => {
-        setShowDropdownMonth(!showDropdownMonth);
+    
+    const [selectedMonth, setSelectedMonth] = useState("");
+
+    const handleMonthChange = (event) => {
+      setSelectedMonth(event.target.value);
+      console.log("handleMonthChange", event.target.value);
     };
 
-    const toggleMonthSelect = (month) => {
-        setSelectedMonth(month);
-        setShowDropdownMonth(false);
-    };
 
-    useEffect(() => {
-        const closeDropdownMonth = (event) => {
-            if (
-                dropdownRef.current &&
-                !dropdownRef.current.contains(event.target)
-            ) {
-                setShowDropdownMonth(false);
-            }
-        };
-
-        document.addEventListener("mousedown", closeDropdownMonth);
-
-        return () => {
-            document.removeEventListener("mousedown", closeDropdownMonth);
-        };
-    }, []);
-
-    const months = [
-        "January",
-        "February",
-        "March",
-        "April",
-        "May",
-        "June",
-        "July",
-        "August",
-        "September",
-        "October",
-        "November",
-        "December",
-    ];
 
     const viewDetailsData = (index) => {
         setSelectedRowId(index);
@@ -284,35 +251,57 @@ const Page = () => {
     ];
     const CustomToolbar = () => (
         <>
-            <button
-                className={styles["dropdown_month"]}
-                onClick={toggleDropdownMonth}
-            >
-                <p>{selectedMonth ? selectedMonth : "Monthly"}</p>
-
-                {showDropdownMonth ? (
-                    <KeyboardArrowUpIcon />
-                ) : (
-                    <KeyboardArrowDownIcon />
-                )}
-            </button>
-            {showDropdownMonth && (
-                <div
-                    ref={dropdownRef}
-                    className={styles["dropdown_month_select_section"]}
-                >
-                    {months.map((month, index) => (
-                        <div
-                            key={index}
-                            className={styles["dropdown_item"]}
-                            onClick={() => toggleMonthSelect(month)}
-                        >
-                            {month}
-                        </div>
-                    ))}
-                </div>
-            )}
-        </>
+      <Select
+        className={styles["monthly_selection"]}
+        native
+        value={selectedMonth}
+        onChange={handleMonthChange}
+        MenuProps={{
+          anchorOrigin: {
+            vertical: "bottom",
+            horizontal: "left",
+          },
+          transformOrigin: {
+            vertical: "top",
+            horizontal: "left",
+          },
+          getContentAnchorEl: null,
+          PaperProps: {
+            style: {
+              marginTop: "-8px",
+              maxHeight: "200px",
+            },
+          },
+        }}
+        sx={{
+          marginLeft: "16px",
+          minWidth: "120px",
+          border: "1px solid #ced4da",
+          borderRadius: "4px",
+          height: "40px",
+          fontSize: "0.875rem",
+          lineHeight: "1",
+          "&:focus": {
+            borderColor: "#3f51b5",
+            boxShadow: "0 0 0 0.2rem rgba(63,81,181,.25)",
+          },
+        }}
+      >
+        <option value="">Monthly</option>
+        <option value="january">January</option>
+        <option value="february">February</option>
+        <option value="march">March</option>
+        <option value="april">April</option>
+        <option value="may">May</option>
+        <option value="june">June</option>
+        <option value="july">July</option>
+        <option value="august">August</option>
+        <option value="september">September</option>
+        <option value="october">October</option>
+        <option value="november">November</option>
+        <option value="december">December</option>
+      </Select>
+    </>
     );
 
     // Action Handler
@@ -368,6 +357,7 @@ const Page = () => {
         search: true,
         pagination: true,
         viewColumns: true,
+        filter:false,
         customToolbar: () => <CustomToolbar />,
         customToolbarSelect: (selectedRows, displayData, setSelectedRows) => {
             const selectedIds = selectedRows.data.map(
