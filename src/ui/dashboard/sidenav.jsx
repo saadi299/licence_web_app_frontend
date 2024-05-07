@@ -54,7 +54,7 @@ const SideNav = ({ closeSidebar }) => {
           </Link>
         </div>
       </ul>
-      <ul className={selectedItem === "users" ? styles.selected : ""}>
+      {/* <ul className={selectedItem === "users" ? styles.selected : ""}>
         <div className={styles["main_menu"]} onClick={() => handleItemClick("users")}>
           <Link href="/users">
             <div className={styles["menu_icon"]} >
@@ -69,7 +69,7 @@ const SideNav = ({ closeSidebar }) => {
             <p>Users</p>
           </Link>
         </div>
-      </ul>
+      </ul> */}
   
      <ul className={`${styles["list_link"]} ${selectedItem === "individual-applicants" ? styles.selected : ""}`}  onClick={() => handleItemClick("individual-applicants")}>
         <div
@@ -123,7 +123,7 @@ const SideNav = ({ closeSidebar }) => {
         )}
       </ul>
  
-      <ul className={selectedItem === "settings" ? styles.selected : ""}>
+      {/* <ul className={selectedItem === "settings" ? styles.selected : ""}>
         <div className={styles["main_menu"]} onClick={() => handleItemClick("settings")}>
           <Link href="/settings">
             <div className={styles["menu_icon"]} >
@@ -138,7 +138,7 @@ const SideNav = ({ closeSidebar }) => {
             <p>Settings</p>
           </Link>
         </div>
-      </ul>
+      </ul> */}
     </div>
   );
 };
