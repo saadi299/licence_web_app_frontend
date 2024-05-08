@@ -52,6 +52,9 @@
 .selected {
   background: #d7d8da40;
 }
+.selected .navbar_container ul {
+  border-radius: 0px;
+}
 
 .main_menu {
   display: flex;
@@ -107,22 +110,35 @@
   gap: 10px;
   padding-left: 48px;
   padding-bottom: 12px;
+  background: #367189;
+  margin-top: -17px;
+  margin-right: 10px;
+  color: #fff;
+  font-size: 14px;
+  transition: all 0.5s ease;
+  
+}
+.selectedListLink {
+  background: #e7eaee40;
+  padding: 7px 5px;
+  margin-right: 5px;
+  border-radius: 3px;
 }
 
 .list_item::before {
   content: "";
   position: absolute;
-  top: 0px;
+  top: 5px;
   left: 24px;
   width: 1px;
-  height: 100%;
+  height: 95%;
   background-color: #d0d5dd5e;
 }
-.list_link a {
-  transition: all 0.5s ease;
+.list_item a {
+  transition: padding-left 0.5s ease;
 }
 
-.list_link a:hover {
+.list_item a:hover {
   padding-left: 7px;
 }
 .list_item {

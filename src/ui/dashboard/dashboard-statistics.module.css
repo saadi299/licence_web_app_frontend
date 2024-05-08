@@ -10,9 +10,9 @@
 .statistics_header {
   display: flex;
   align-items: center;
-  gap: 15px;
-  padding-left: 15px;
-  padding-bottom: 15px;
+justify-content: space-between;
+ 
+  padding: 0px 15px 15px 15px;
   
 }
 .statistics_header h2 {
@@ -20,6 +20,7 @@
   color: #2b3674;
   font-family: var(--font-dm-sans);
   font-weight: 700;
+
   
 }
 
@@ -166,6 +167,10 @@
 @media (max-width: 480px) {
   .total_statistics_value {
     padding: 10px 12px;
+  }
+  .statistics_header{
+    justify-content: flex-start;
+    gap: 12px;
   }
   
 }

@@ -1,4 +1,3 @@
-"use client";
 import React, { useState } from "react";
 import Link from "next/link";
 import styles from "./sidenav.module.css";
@@ -7,16 +6,28 @@ import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 
 const SideNav = ({ closeSidebar }) => {
-  const [showListLink, setShowListLink] = useState(false);
-  const [selectedItem, setSelectedItem] = useState(null);
+  const [selectedMainMenu, setSelectedMainMenu] = useState(null);
+  const [showIndividualLinks, setShowIndividualLinks] = useState(false);
+  const [selectedIndividualSubMenu, setSelectedIndividualSubMenu] =
+    useState(null);
 
-  const handleItemClick = (item) => {
-    setSelectedItem(item);
+  const selectMainMenu = (item) => {
+    setSelectedMainMenu(item);
+    setSelectedIndividualSubMenu(null);
     handleCloseSidebar();
+    setShowIndividualLinks(false);
+  };
+  const selectIndividualMenu = (item) => {
+    setSelectedMainMenu(item);
   };
 
-  const toggleListLink = () => {
-    setShowListLink(!showListLink);
+  const toggleToShowIndividualLinks = () => {
+    setShowIndividualLinks(!showIndividualLinks);
+  };
+
+  const selectSubLinkOfIndividual = (link) => {
+    setSelectedIndividualSubMenu(link);
+    handleCloseSidebar();
   };
 
   const handleCloseSidebar = () => {
@@ -40,8 +51,8 @@ const SideNav = ({ closeSidebar }) => {
       </div>
 
       <div className={styles["main_menu_container"]}>
-        <ul className={selectedItem === "dashboard" ? styles.selected : ""}>
-          <div onClick={() => handleItemClick("dashboard")}>
+        <ul className={selectedMainMenu === "dashboard" ? styles.selected : ""}>
+          <div onClick={() => selectMainMenu("dashboard")}>
             <Link href="/dashboard" className={styles["main_menu"]}>
               <div className={styles["menu_icon"]}>
                 <Image
@@ -56,30 +67,17 @@ const SideNav = ({ closeSidebar }) => {
             </Link>
           </div>
         </ul>
-        <ul className={selectedItem === "users" ? styles.selected : ""}>
-          <div onClick={() => handleItemClick("users")}>
-            <Link href="/users" className={styles["main_menu"]}>
-              <div className={styles["menu_icon"]}>
-                <Image
-                  src="/images/Categories.png"
-                  width={30}
-                  height={30}
-                  alt=""
-                  layout="responsive"
-                />
-              </div>
-              <p>Users</p>
-            </Link>
-          </div>
-        </ul>
 
         <ul
           className={`${styles["list_link"]} ${
-            selectedItem === "individual-applicants" ? styles.selected : ""
+            selectedMainMenu === "individual-applicants" ? styles.selected : ""
           }`}
-          onClick={() => handleItemClick("individual-applicants")}
+          onClick={() => selectIndividualMenu("individual-applicants")}
         >
-          <div className={styles["list_menu"]} onClick={toggleListLink}>
+          <div
+            className={styles["list_menu"]}
+            onClick={toggleToShowIndividualLinks}
+          >
             <div className={styles["menu_icon"]}>
               <Image
                 src="/images/List.png"
@@ -91,36 +89,98 @@ const SideNav = ({ closeSidebar }) => {
             </div>
             <p>Individual Applicants</p>
           </div>
-          <div className={styles["arrow_icon"]} onClick={toggleListLink}>
-            {showListLink ? <KeyboardArrowUpIcon /> : <KeyboardArrowDownIcon />}
+          <div
+            className={styles["arrow_icon"]}
+            onClick={toggleToShowIndividualLinks}
+          >
+            {showIndividualLinks ? (
+              <KeyboardArrowUpIcon />
+            ) : (
+              <KeyboardArrowDownIcon />
+            )}
           </div>
-          {showListLink && (
-            <div className={styles["list_item"]} onClick={handleCloseSidebar}>
-              <Link href="/dashboard/applicants/individual/all">All</Link>
-
-              <Link href="/dashboard/applicants/individual/unprocessed">
-                Unprocessed
-              </Link>
-
-              <Link href="/dashboard/applicants/individual/sent">Sent</Link>
-
-              <Link href="/dashboard/applicants/individual/unreachable">
-                Unreachable
-              </Link>
-
-              <Link href="/dashboard/applicants/individual/archived">
-                Archived
-              </Link>
-
-              <Link href="/dashboard/applicants/individual/history">
-                History
-              </Link>
-            </div>
-          )}
         </ul>
+        {showIndividualLinks && (
+          <div className={styles["list_item"]} onClick={handleCloseSidebar}>
+            <Link
+              href="/dashboard/applicants/individual/all"
+              className={
+                selectedIndividualSubMenu === "all"
+                  ? styles.selectedListLink
+                  : ""
+              }
+              onClick={() => selectSubLinkOfIndividual("all")}
+            >
+              All
+            </Link>
 
-        <ul className={selectedItem === "settings" ? styles.selected : ""}>
-          <div onClick={() => handleItemClick("settings")}>
+            <Link
+              href="/dashboard/applicants/individual/unprocessed"
+              className={
+                selectedIndividualSubMenu === "unprocessed"
+                  ? styles.selectedListLink
+                  : ""
+              }
+              onClick={() => selectSubLinkOfIndividual("unprocessed")}
+            >
+              Unprocessed
+            </Link>
+
+            <Link
+              href="/dashboard/applicants/individual/sent"
+              className={
+                selectedIndividualSubMenu === "sent"
+                  ? styles.selectedListLink
+                  : ""
+              }
+              onClick={() => selectSubLinkOfIndividual("sent")}
+            >
+              Sent
+            </Link>
+
+            <Link
+              href="/dashboard/applicants/individual/unreachable"
+              className={
+                selectedIndividualSubMenu === "unreachable"
+                  ? styles.selectedListLink
+                  : ""
+              }
+              onClick={() => selectSubLinkOfIndividual("unreachable")}
+            >
+              Unreachable
+            </Link>
+
+            <Link
+              href="/dashboard/applicants/individual/archived"
+              className={
+                selectedIndividualSubMenu === "archived"
+                  ? styles.selectedListLink
+                  : ""
+              }
+              onClick={() => selectSubLinkOfIndividual("archived")}
+            >
+              Archived
+            </Link>
+
+            <Link
+              href="/dashboard/applicants/individual/history"
+              className={
+                selectedIndividualSubMenu === "history"
+                  ? styles.selectedListLink
+                  : ""
+              }
+              onClick={() => selectSubLinkOfIndividual("history")}
+            >
+              History
+            </Link>
+          </div>
+        )}
+
+        <ul
+          className={selectedMainMenu === "settings" ? styles.selected : ""}
+          onClick={handleCloseSidebar}
+        >
+          <div onClick={() => selectMainMenu("settings")}>
             <Link
               href="/dashboard/applicants/individual/all"
               className={styles["main_menu"]}
@@ -138,9 +198,6 @@ const SideNav = ({ closeSidebar }) => {
             </Link>
           </div>
         </ul>
-       
-       
-        
       </div>
     </div>
   );

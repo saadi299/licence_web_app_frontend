@@ -92,6 +92,7 @@ const Page = () => {
 
   const [updateList, setUpdateList] = useState(false);
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
+  
 
   console.log("showSuccessSnackbar", showSuccessSnackbar);
 
@@ -343,15 +344,25 @@ const Page = () => {
       console.error("An error occured", error.message);
     }
   };
-
+console.log()
   const options = {
     filterType: "checkbox",
     download: true,
     print: true,
     search: true,
-    pagination: true,
+    // pagination: true,
     viewColumns: true,
     filter: false,
+    serverSide:true,
+    pagination: {
+      next: "Next Page",
+      previous: "Previous Page",
+      rowsPerPage: "Rows per page:",
+    
+      },
+    
+   
+    
     customToolbar: () => <CustomToolbar />,
     customToolbarSelect: (selectedRows, displayData, setSelectedRows) => {
       const selectedIds = selectedRows.data.map(
