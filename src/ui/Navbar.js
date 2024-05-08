@@ -106,7 +106,7 @@ export default function Navbar() {
                                     <p>Dashboard</p>
                                 </Link>
                             </ul>
-                            <ul>
+                            {/* <ul>
                                 <Link
                                     href="/categories"
                                     className={styles["profile_menu_link"]}
@@ -119,8 +119,8 @@ export default function Navbar() {
                                     />
                                     <p>Categories</p>
                                 </Link>
-                            </ul>
-                            <ul
+                            </ul> */}
+                            {/* <ul
                                 className={styles["profile_menu_list_link"]}
                                 onClick={toggleListLink}
                             >
@@ -141,7 +141,7 @@ export default function Navbar() {
                                         <li>Archived</li>
                                     </div>
                                 )}
-                            </ul>
+                            </ul> */}
                             <ul>
                                 <Link
                                     href="/settings"
