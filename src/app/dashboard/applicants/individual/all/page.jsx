@@ -344,7 +344,7 @@ const Page = () => {
       console.error("An error occured", error.message);
     }
   };
-console.log()
+
   const options = {
     filterType: "checkbox",
     download: true,
@@ -358,8 +358,10 @@ console.log()
       next: "Next Page",
       previous: "Previous Page",
       rowsPerPage: "Rows per page:",
+      displayRows: "off",
     
       },
+      
     
    
     
@@ -387,6 +389,8 @@ console.log()
         </div>
       );
     },
+    
+    
   };
 
   // API Calling

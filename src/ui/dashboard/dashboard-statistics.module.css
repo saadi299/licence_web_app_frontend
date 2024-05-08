@@ -168,9 +168,9 @@ justify-content: space-between;
   .total_statistics_value {
     padding: 10px 12px;
   }
-  .statistics_header{
+  /* .statistics_header{
     justify-content: flex-start;
     gap: 12px;
-  }
+  } */
   
 }

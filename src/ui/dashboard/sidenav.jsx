@@ -70,7 +70,7 @@ const SideNav = ({ closeSidebar }) => {
 
         <ul
           className={`${styles["list_link"]} ${
-            selectedMainMenu === "individual-applicants" ? styles.selected : ""
+            selectedMainMenu === "individual-applicants" ? styles.selected_list : ""
           }`}
           onClick={() => selectIndividualMenu("individual-applicants")}
         >
@@ -198,6 +198,9 @@ const SideNav = ({ closeSidebar }) => {
             </Link>
           </div>
         </ul>
+        
+       
+        
       </div>
     </div>
   );
