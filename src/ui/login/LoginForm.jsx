@@ -65,6 +65,7 @@ export default function LoginForm() {
     const loginAPI = async (email, password) => {
       // TokenService.isAuthenticated()
       const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+      console.log('baseUrl', baseUrl)
       const apiUrl = `${baseUrl}/users/login/`;
       try {
           const payload = {
