@@ -37,7 +37,11 @@ axiosInstance.interceptors.response.use(
                     if (accessToken) {
                         //if request is successiful and token exists in response data
                         //store it in local storage
+                        if(typeof window === 'undefined'){
+                            return "";
+                        }
                         localStorage.setItem("accessToken", accessToken);
+                        
                         //with new token retry original request
                         config.headers["Authorization"] = accessToken;
                         return axiosInstance(config);
@@ -58,20 +62,6 @@ const logout = () => {
     console.log("Logout Function called");
     //handle logout
     TokenService.removeUserFromLocalStorage();
-};
-
-const handleLogin = (email, password) => {
-    axiosInstance
-        .post("/login", { email: email, password: password })
-        .then((response) => {
-            const token = response.data.token;
-            const refreshToken = response.data.refreshToken;
-            localStorage.setItem("accessToken", token);
-            localStorage.setItem("refreshToken", refreshToken);
-            const user = response.data.user;
-            //handle user
-        })
-        .catch((e) => console.log(e));
 };
 
 export { axiosInstance };
