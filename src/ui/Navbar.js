@@ -64,7 +64,7 @@ export default function Navbar() {
                     onClick={toggleUser}
                 >
                     <Image
-                        src="/images/user.png"
+                        src="/images/Avatarpro.png"
                         width={50}
                         height={50}
                         style={{
@@ -79,7 +79,7 @@ export default function Navbar() {
                     <div ref={profileRef} className={styles["user_profile"]}>
                         <div className={styles["user_profile_image"]}>
                             <Image
-                                src="/images/user.png"
+                                src="/images/Avatarpro.png"
                                 width={50}
                                 height={50}
                                 style={{

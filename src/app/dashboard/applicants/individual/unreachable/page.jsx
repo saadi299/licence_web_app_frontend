@@ -25,6 +25,7 @@ import MuiAlert from "@mui/material/Alert";
 
 import Alert from "@mui/material/Alert";
 import DeleteModal from "@/ui/dashboard/applicants/DeleteModal";
+import Image from "next/image";
 
 
 const getMuiTheme = () =>
@@ -355,19 +356,57 @@ const AllIndividualApplicantsList = () => {
 
       return (
         <div className={styles["gift_selection"]}>
-          <IndeterminateCheckBoxIcon
-            style={{ color: "crimson", cursor: "pointer" }}
-            onClick={() =>
-              handleArchivedMultipleCheckedIds(selectedIds, setSelectedRows)
-            }
-          />
+         
+       <div 
+       className={styles["indeterminate"]}
+       onClick={() =>
+        handleLetterSendMultipleCheckedIds(selectedIds, setSelectedRows)
+      }
+       
+       >
+              <div>
+              <Image
+              src="/images/Senttop.png"
+              width={20}
+              height={10}
+              
+            
+            />
+              </div>
 
-          <AttachEmailIcon
+              Sent
+
+       </div>
+
+          {/* <AttachEmailIcon
             style={{ color: "#004F6E", cursor: "pointer" }}
             onClick={() =>
               handleLetterSendMultipleCheckedIds(selectedIds, setSelectedRows)
             }
-          />
+          /> */}
+ <div 
+       className={styles["attachemail"]}
+       
+       onClick={() =>
+        handleArchivedMultipleCheckedIds(selectedIds, setSelectedRows)
+      }>
+              <div>
+              <Image
+              src="/images/Archivetop.png"
+              width={15}
+              height={12}
+              
+            
+            />
+              </div>
+
+              Archive
+
+       </div>
+
+
+
+
         </div>
       );
     },

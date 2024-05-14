@@ -142,7 +142,36 @@ table .main_table > div > div:nth-child(1) > div {
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
 }
 
-
+.indeterminate,.attachemail{
+ 
+  height: 28px;
+   border: none;
+   outline: none;
+   cursor: pointer;
+   border-radius: 2px;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   gap: 8px;
+   font-size: 12px;
+   letter-spacing: -2%;
+   color: #fff;
+   font-family: var(--font-dm-sans);
+   font-weight: 500;
+   padding: 0px 12px;
+ }
+ .indeterminate{
+   background: #004F6E;
+  
+ 
+ 
+ }
+ .attachemail{
+ 
+   background: #AB4445;
+ 
+ 
+ }
 
 @media (max-width: 1700px) {
   .custom_table table {
@@ -279,6 +308,10 @@ table .main_table > div > div:nth-child(1) > div {
     font-size: 20px;
     padding: 5px 0px;
   }
+  .gift_selection{
+    margin-right: 15px;
+    flex-direction: column;
+  }
 }
 @media (max-width: 414px) {
   .custom_modal {
@@ -309,7 +342,7 @@ table .main_table > div > div:nth-child(1) > div {
 @media (max-width: 320px) {
   .table .main_table > div > div:nth-child(1) > div {
     display: grid;
-    grid-template-columns: repeat(5, 20%);
+    grid-template-columns: repeat(4, 20%);
     grid-template-rows: repeat(2, auto);
     row-gap: 20px;
     column-gap: 10px;
@@ -334,5 +367,9 @@ table .main_table > div > div:nth-child(1) > div {
   }
   .close_button {
     padding-right: 0px;
+  }
+  .gift_selection{
+    display: flex !important;
+  
   }
 }
