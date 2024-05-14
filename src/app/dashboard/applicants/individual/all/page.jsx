@@ -355,14 +355,14 @@ const Page = () => {
     // pagination: true,
     viewColumns: true,
     filter: false,
-    serverSide:true,
-    pagination: {
-      next: "Next Page",
-      previous: "Previous Page",
-      rowsPerPage: "Rows per page:",
-      displayRows: "off",
+    // serverSide:true,
+    // pagination: {
+    //   next: "Next Page",
+    //   previous: "Previous Page",
+    //   rowsPerPage: "Rows per page:",
+    //   displayRows: "off",
     
-      },
+    //   },
       
     
    
