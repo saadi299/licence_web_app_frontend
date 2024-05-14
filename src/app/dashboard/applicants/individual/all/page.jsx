@@ -93,6 +93,7 @@ const Page = () => {
 
   const [updateList, setUpdateList] = useState(false);
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
+  const [totalCount, setTotalCount] = useState(0);
   
 
   console.log("showSuccessSnackbar", showSuccessSnackbar);
@@ -363,7 +364,9 @@ const Page = () => {
     //   displayRows: "off",
     
     //   },
-      
+    pagination: true,
+    count: totalCount,
+    rowsPerPageOptions: [5, 10, 20],
     
    
     
@@ -459,6 +462,7 @@ const Page = () => {
       );
       setLocalApplicantsData(response.data.results);
       triggerToUpdateDashboard()
+      setTotalCount(response.data.count);
     } catch (error) {
       console.error("An error occured", error.message);
     }
