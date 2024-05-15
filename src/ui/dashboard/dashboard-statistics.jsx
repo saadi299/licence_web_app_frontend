@@ -47,7 +47,7 @@ const DashbaordStatistics = () => {
         <div className={styles["statistics_container"]}>
       <div className={styles["statistics_header"]}>
         <h2> Dashboard</h2>
-        <Select
+        {/* <Select
           native
           value={selectedTimeRange}
           onChange={handleTimeRangeChange}
@@ -92,7 +92,7 @@ const DashbaordStatistics = () => {
           <option value="last_month">Last Month</option>
           <option value="last_6_months">Last 6 Month</option>
           <option value="this_year">This Year</option>
-        </Select>
+        </Select> */}
       </div>
 
 

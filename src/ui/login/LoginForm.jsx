@@ -149,13 +149,14 @@ export default function LoginForm() {
                           
                         </div>
                       
-                        <div
+                       {/* FORGET PASSWORD */}
+                        {/* <div
                             //   to="/forget-password"
                             className={styles["forget-password-text"]}
                             // style={{ color: theme.palette.primary.main }}
                         >
                             Forgot password?
-                        </div>
+                        </div> */}
         
 
                         {showSuccessAlert ? (
@@ -179,7 +180,8 @@ export default function LoginForm() {
                         ) : null}
 
                         <CommonFormButton text="SignIn" loading={loading} />
-                        <div className={styles["text-after-submit"]}>
+                        {/* REGISTRATION LINK */}
+                        {/* <div className={styles["text-after-submit"]}>
                             Wants to Create an account ?{" "}
                             <Link href="/registration">
                                 {" "}
@@ -187,7 +189,7 @@ export default function LoginForm() {
                                     Register Now
                                 </span>{" "}
                             </Link>{" "}
-                        </div>
+                        </div> */}
                     </Form>
                 )}
             </Formik>

@@ -356,7 +356,7 @@ const Page = () => {
         pagination: true,
         viewColumns: true,
         filter:false,
-        customToolbar: () => <CustomToolbar />,
+        // customToolbar: () => <CustomToolbar />,
         customToolbarSelect: (selectedRows, displayData, setSelectedRows) => {
             const selectedIds = selectedRows.data.map(
                 (row) => parseInt(displayData[row.index].data[0]) // Assuming ID is in the first column

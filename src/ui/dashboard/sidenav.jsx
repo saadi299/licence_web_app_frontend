@@ -176,7 +176,7 @@ const SideNav = ({ closeSidebar }) => {
           </div>
         )}
 
-        <ul
+        {/* <ul
           className={selectedMainMenu === "settings" ? styles.selected : ""}
           onClick={handleCloseSidebar}
         >
@@ -197,7 +197,7 @@ const SideNav = ({ closeSidebar }) => {
               <p>Settings</p>
             </Link>
           </div>
-        </ul>
+        </ul> */}
         
        
         
