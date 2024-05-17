@@ -367,9 +367,6 @@ const Page = () => {
     pagination: true,
     count: totalCount,
     rowsPerPageOptions: [5, 10, 50, 100, 200],
-    
-   
-    
     // customToolbar: () => <CustomToolbar />,
     customToolbarSelect: (selectedRows, displayData, setSelectedRows) => {
       const selectedIds = selectedRows.data.map(

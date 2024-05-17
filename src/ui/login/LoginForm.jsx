@@ -179,7 +179,7 @@ export default function LoginForm() {
                             </StyledErrorAlert>
                         ) : null}
 
-                        <CommonFormButton text="SignIn" loading={loading} />
+                        <CommonFormButton text="Sign in" loading={loading} />
                         {/* REGISTRATION LINK */}
                         {/* <div className={styles["text-after-submit"]}>
                             Wants to Create an account ?{" "}
